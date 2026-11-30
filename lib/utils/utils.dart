@@ -17,8 +17,8 @@ import '../common/strings.dart' as strings;
 void showSnackBar(ScaffoldMessengerState messengerState, String text) {
   final snackBar = SnackBar(content: Text(text));
 
-  // Cu .. (cascada) apelăm două metode pe același obiect: întâi ascunde mesajul vechi, apoi îl
-  // afișează pe cel nou.
+  // Cu .. (cascada) apelăm două metode pe același obiect: întâi ascundem mesajul vechi, apoi îl
+  // afișăm pe cel nou.
   messengerState
     ..removeCurrentSnackBar()
     ..showSnackBar(snackBar);
@@ -30,7 +30,7 @@ Future<void> launchUrlExternal(BuildContext context, String url) async {
   // Ca la copiere, ScaffoldMessenger se ia înainte de await, cât timp context este sigur valid.
   final messengerState = ScaffoldMessenger.of(context);
 
-  // launchUrl întoarce false dacă nicio aplicație nu poate deschide adresa.
+  // launchUrl întoarce false când nu poate deschide adresa; unele erori apar ca excepții.
   if (!await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication)) {
     showSnackBar(messengerState, strings.openUrlErrorSnack(url));
   }

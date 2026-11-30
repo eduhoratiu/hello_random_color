@@ -88,7 +88,7 @@ void main() {
 }
 ```
 
-`main` doar pornește aplicația, cu widget-ul rădăcină `HelloRandomColorApp`. Acesta întoarce un `MaterialApp`, care pregătește tot de ce au nevoie widget-urile Material: tema, direcția textului și navigarea între ecrane.
+`main` doar pornește aplicația, cu widget-ul rădăcină `HelloRandomColorApp`. Acesta întoarce un `MaterialApp`, care pregătește tot ce le trebuie widget-urilor Material: tema, direcția textului și navigarea între ecrane.
 
 ```dart
 return MaterialApp(
@@ -107,6 +107,8 @@ return MaterialApp(
 
 **Culorile temei.** Un `ColorScheme` dă culori pe roluri, nu pe widget-uri: `primary` este culoarea principală, iar `onPrimary` este culoarea textului și a iconițelor desenate peste ea. Widget-urile Material își iau culorile de aici. Butonul plutitor folosește `primaryContainer`, care, dacă nu o setăm, ia valoarea lui `primary`, iar bara de sus folosește `surface`, pe care nu am schimbat-o: albă în tema luminoasă, gri foarte închis în cea întunecată. Am ales alb și negru pentru că se potrivesc cu orice culoare aleatorie.
 
+**`context`.** Metoda `build` primește un `context`, de tip `BuildContext`, care arată locul widget-ului în arborele de widget-uri. Cu el, un widget își găsește lucrurile pregătite mai sus, de `MaterialApp`: tema, cu `Theme.of(context)`, navigarea, cu `Navigator`, sau mesajele, cu `ScaffoldMessenger.of(context)`. De aceea aceste apeluri primesc `context`.
+
 ## Constructorii primari
 
 Un widget are aproape mereu un constructor. Forma clasică, pe care o vei întâlni în mult cod Flutter, seamănă cu Java:
@@ -120,7 +122,7 @@ class ColorDisplay extends StatelessWidget {
 }
 ```
 
-Din Dart 3.13 există o formă mai scurtă, **constructorul primar**, scris direct în antetul clasei, după numele ei. Aplicația folosește această formă și cere Dart 3.14 sau mai nou:
+Din Dart 3.13 există o formă mai scurtă, **constructorul primar**, scris direct în antetul clasei, după numele ei. Aplicația folosește această formă și cere cel puțin Dart 3.14 (vezi `environment` din `pubspec.yaml`):
 
 ```dart
 class const ColorDisplay({
@@ -136,7 +138,7 @@ class const ColorDisplay({
 ```
 
 - **`class const ColorDisplay(...)`** declară clasa și, în același timp, constructorul ei. `const` permite ca widget-ul să fie o constantă creată la compilare, când toți parametrii lui sunt constanți.
-- **`super.key`** primește parametrul opțional `key` și îl trimite clasei părinte, `StatelessWidget`. Orice widget ar trebui să-l accepte.
+- **`super.key`** primește parametrul opțional `key` și îl trimite clasei părinte, `StatelessWidget`. Orice widget public ar trebui să-l accepte.
 - **`required final Color color`** este un **declaring parameter**, adică un parametru care declară și un câmp: datorită lui `final`, devine și câmpul `color` al clasei. Nu mai scriem separat `final Color color;`. `required` îl face obligatoriu: `ColorDisplay()` fără culoare este o eroare.
 - **`this;`** este locul constructorului primar în corpul clasei. Aici îl folosim doar ca să-i scriem comentariul.
 
@@ -144,7 +146,7 @@ Cele două forme fac exact același lucru. Regula `use_declaring_parameters` din
 
 ## Starea: StatefulWidget și setState
 
-Un `StatelessWidget` arată mereu la fel, odată construit. Ecranul principal, în schimb, trebuie să-și **amintească** culoarea afișată și să se **reconstruiască** când ea se schimbă. Asta se numește **stare** (state).
+Un `StatelessWidget` nu are date proprii care se schimbă: afișează doar ce primește prin constructor. Ecranul principal, în schimb, trebuie să-și **amintească** culoarea afișată și să se **reconstruiască** când ea se schimbă. Asta se numește **stare** (state).
 
 Un widget cu stare are două clase:
 
@@ -253,7 +255,7 @@ case _AppBarActions.copy:
 
 Copierea în clipboard nu se întâmplă pe loc: aplicația cere sistemului să copieze textul și primește răspunsul puțin mai târziu. `Clipboard.setData` întoarce un `Future`, o promisiune că rezultatul va veni, ca `Promise` din JavaScript. `await` așteaptă rezultatul fără să blocheze aplicația.
 
-- **`(() async { ... }())`** este o funcție fără nume, scrisă și apelată pe loc. Avem nevoie de ea pentru că `_onAppBarAction` nu este `async`, iar `await` trebuie să stea într-o funcție `async`.
+- **`(() async { ... }())`** este o funcție fără nume, scrisă și apelată pe loc. Avem nevoie de ea pentru că `_onAppBarAction` nu este `async`, iar `await` trebuie să stea într-o funcție `async`. În JavaScript, același tipar se numește IIFE: `(async () => { ... })()`.
 - **`try` și `catch`** prind o eroare a clipboard-ului, ca în Java și JavaScript. Fie că reușește, fie că nu, utilizatorul vede un mesaj.
 - **`ScaffoldMessenger` se ia înainte de `await`.** După `await`, ecranul s-ar putea să fi fost închis între timp, iar `context` să nu mai fie valid. Analizorul te avertizează dacă folosești `context` după `await`.
 
@@ -267,7 +269,7 @@ messengerState
 
 ## Deschiderea unei adrese web
 
-Opțiunea din meniu deschide pagina aplicației de pe GitHub. Flutter nu știe singur să deschidă browserul, așa că folosim un **pachet**, `url_launcher`, de pe [pub.dev](https://pub.dev/), depozitul de pachete Dart și Flutter, ca npm pentru JavaScript sau Maven pentru Java. Tot de acolo vin și widget-urile Material, din pachetul `material_ui`, care se actualizează separat de Flutter. Pachetele sunt scrise în `pubspec.yaml`:
+Opțiunea About din meniu deschide pagina aplicației de pe GitHub. Flutter nu știe singur să deschidă browserul, așa că folosim un **pachet**, `url_launcher`, de pe [pub.dev](https://pub.dev/), depozitul de pachete Dart și Flutter, ca npm pentru JavaScript sau Maven pentru Java. Tot de acolo vin și widget-urile Material, din pachetul `material_ui`, care se actualizează separat de Flutter. Pachetele de care are nevoie aplicația se trec în `pubspec.yaml`:
 
 ```yaml
 dependencies:
@@ -282,7 +284,7 @@ Funcțiile pentru culori stau în `utils/color_utils.dart`.
 
 - **`randomColor`** creează o culoare din patru numere: opacitatea (alfa) 255, adică deloc transparentă, apoi roșu, verde și albastru, fiecare un număr aleatoriu între 0 și 255, dat de `Random` din `dart:math`.
 - **`contrastColor`** întoarce negru sau alb, oricare se vede mai bine pe culoarea dată. Flutter estimează, cu `ThemeData.estimateBrightnessForColor`, dacă o culoare este deschisă sau închisă. Așa, codul culorii se poate citi pe orice fundal.
-- **`toHexString`** scrie codul culorii în baza 16 (hexazecimal), ca în CSS: `#` urmat de câte două cifre pentru roșu, verde și albastru. `toARGB32` dă culoarea ca un singur număr, `& 0xFFFFFF` păstrează doar partea de culoare, fără opacitate, iar `padLeft` adaugă zerouri în față până la 6 cifre.
+- **`toHexString`** scrie codul culorii în baza 16 (hexazecimal), ca în CSS: `#` urmat de câte două cifre pentru roșu, verde și albastru. `toARGB32` dă culoarea ca un singur număr, `& 0xFFFFFF` păstrează doar partea de culoare, fără opacitate, iar `padLeft` adaugă zerouri în față până la 6 cifre. `toRadixString(16)` scrie numărul în baza 16, iar `toUpperCase` face literele mari, ca în `#1A2B3C`.
 
 ## Animația
 
@@ -294,7 +296,7 @@ return AnimatedContainer(
 );
 ```
 
-`AnimatedContainer` este un `Container` care se animă singur. Când `build` îl construiește din nou cu altă culoare, nu sare direct la ea, ci trece treptat de la culoarea veche la cea nouă, în timpul dat de `duration`. Noi doar schimbăm culoarea cu `setState`; animația o face Flutter. La fel se animă și alte proprietăți ale lui: mărimea, marginile, alinierea.
+`AnimatedContainer` este un `Container` care se animă singur. Când `build` îl construiește din nou cu altă culoare, nu sare direct la ea, ci trece treptat de la culoarea veche la cea nouă, în timpul dat de `duration`. Noi doar schimbăm culoarea cu `setState`; animația o face Flutter. `ColorDisplay` este un `StatelessWidget`, dar primește de la `HomeScreen` o culoare nouă la fiecare `build`. La fel se animă și alte proprietăți ale lui: mărimea, marginile, alinierea.
 
 `width: double.infinity` și `height: double.infinity` îi cer să fie cât de mare se poate, adică să umple tot ecranul, sub bara de sus.
 
@@ -362,20 +364,20 @@ La fiecare `push` pe ramura `main`, GitHub rulează automat fișierul `.github/w
 
 Fă modificările de mai jos una câte una, cu aplicația pornită. După fiecare exercițiu, readu codul la forma inițială (**Ctrl+Z** sau **Discard Changes** în panoul Source Control).
 
-1. **Schimbă animația.** Pune `duration: const Duration(milliseconds: 200)` în `ColorDisplay`, apoi `seconds: 3`. Care îți place mai mult?
+1. **Schimbă animația.** Înlocuiește `seconds: 1` cu `milliseconds: 200` în `ColorDisplay`, apoi cu `seconds: 3`. Care îți place mai mult?
 2. **Hot reload și starea.** Fă ca `randomColor` să întoarcă mereu `Colors.red` și salvează. Analizorul îți spune că `_random` nu mai e folosit; e doar un avertisment. De ce nu se schimbă culoarea de pe ecran? Apasă butonul plutitor, apoi încearcă hot restart.
 3. **Uită de setState.** Șterge rândul `if (changeState) setState(() {});` din `_shuffleColor`, păstrând doar atribuirea, și apasă butonul plutitor. De ce nu se mai schimbă nimic pe ecran? Apoi salvează fișierul (hot reload). Ce culoare apare acum și de ce?
-4. **Numără culorile.** Adaugă în `_HomeScreenState` un câmp `int _count = 0;`, mărește-l în `_shuffleColor` și afișează-l sub codul culorii. Pentru asta, `ColorDisplay` are nevoie de un parametru nou, `required final int count`, și de un `Column` în `child`. Dă-i lui `Column` `mainAxisSize: MainAxisSize.min`, ca să rămână în mijloc. Ce se întâmplă fără `mainAxisSize`? De ce numărătoarea pornește de la 1?
+4. **Numără culorile.** Adaugă în `_HomeScreenState` un câmp `int _count = 0;`, mărește-l în `_shuffleColor` și afișează-l sub codul culorii. După ce adaugi câmpul, fă hot restart (**Ctrl+Shift+F5**). Pentru asta, `ColorDisplay` are nevoie de un parametru nou, `required final int count`, și de un `Column` în `child`. Dă-i lui `Column` `mainAxisSize: MainAxisSize.min`, ca să rămână în mijloc. Ce se întâmplă fără `mainAxisSize`? De ce numărătoarea pornește de la 1? Ce arată ea după un hot reload și ce arată după un hot restart?
 5. **Adaugă o opțiune în meniu.** Adaugă valoarea `share` în `_AppBarActions`. Ce spune analizorul despre `switch`? Tratează noua valoare, de exemplu cu un SnackBar care afișează codul culorii, și adaugă un `PopupMenuItem` pentru ea.
 6. **Fără preferredSize.** Șterge `implements PreferredSizeWidget` și getter-ul `preferredSize` din `_AppBar`. Ce eroare apare în `HomeScreen`?
 7. **context după await.** În cazul `copy`, înlocuiește `messengerState` din primul `showSnackBar` cu `ScaffoldMessenger.of(context)`. Ce spune analizorul?
-8. **Schimbă tema.** Pune în `ColorScheme.light` culoarea `surface: Colors.amber`. Ce se schimbă? Apoi trece browserul sau telefonul pe modul întunecat.
+8. **Schimbă tema.** Pune în `ColorScheme.light` culoarea `surface: Colors.amber`. Ce se schimbă? Apoi treci browserul sau telefonul pe modul întunecat.
 9. **Cere ajutorul AI.** Cere unui asistent AI să-ți explice diferența dintre `StatelessWidget` și `StatefulWidget`, pe exemplul acestei aplicații. Apoi cere-i să transforme `ColorPreviewScreen` într-un `StatefulWidget` care își schimbă culoarea la atingere. Verifică dacă propunerea folosește corect `setState`.
 10. **Rulează testele.** Rulează `flutter test`. Apoi schimbă `homeScreenTitle` din `strings.dart` și rulează din nou. De ce nu mai trece primul test? Ce se întâmplă dacă schimbi doar `appName`?
 
 ## Construită cu
 
-- [Flutter](https://flutter.dev/), pentru aplicații pe orice ecran, dintr-un singur cod.
+- [Flutter](https://flutter.dev/), pentru aplicații pe orice ecran, dintr-o singură bază de cod.
 - [material_ui](https://pub.dev/packages/material_ui), widget-urile Material Design.
 - [url_launcher](https://pub.dev/packages/url_launcher), pentru deschiderea adreselor web.
 - [Visual Studio Code](https://code.visualstudio.com/), editorul de cod.

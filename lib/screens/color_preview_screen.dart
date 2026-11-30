@@ -35,9 +35,6 @@ class const ColorPreviewScreen({
 
         // Culoarea butonului Back, ca să se vadă pe culoarea barei.
         foregroundColor: contrastColor,
-
-        // Fără umbră sub bară; în Material 3 e deja 0, aici o scriem explicit.
-        elevation: 0.0,
       ),
     );
   }
