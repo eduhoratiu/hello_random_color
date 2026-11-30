@@ -13,7 +13,7 @@ The app's functionality revolves around displaying a randomly generated color on
 
 This application serves as a practical example for those starting their journey in mobile app development, providing a hands-on experience with Flutter's fundamental features.
 
-<img align=center src="docs/images/hello-random-color-screenshot-iphone-se.png" width="20%" hspace="10" alt="iPhone SE screenshot" /> <img align=center src="docs/images/hello-random-color-screenshot-windows-chrome.png" width="60%" alt="Windows Chrome screenshot" /> 
+<img align=center src="docs/images/hello-random-color-screenshot-iphone-se.png" width="20%" hspace="10" alt="iPhone SE screenshot" /> <img align=center src="docs/images/hello-random-color-screenshot-windows-chrome.png" width="60%" alt="Windows Chrome screenshot" />
 
 ## Hello World
 
@@ -33,7 +33,7 @@ To get the source code of "Hello Random Color", you have two options:
 
 #### Clone the repository
 
-```bash 
+```bash
 git clone https://github.com/eduhoratiu/hello_random_color.git
 ```
 
@@ -49,7 +49,7 @@ Click on the "Fork" button at the top right. This creates a copy of the reposito
 
 2. Run the app with Visual Studio Code or Android Studio. Or the command line:
 
-``` 
+```
 flutter pub get
 flutter run
 ```
