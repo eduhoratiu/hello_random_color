@@ -64,7 +64,6 @@ class _HomeScreenState extends State<HomeScreen> {
             builder: (context) => ColorPreviewScreen(color: _randomColor),
           ),
         );
-        break;
 
       case _AppBarActions.copy:
         // O funcție async scrisă și apelată pe loc, ca să putem aștepta (await) clipboard-ul.
@@ -82,12 +81,10 @@ class _HomeScreenState extends State<HomeScreen> {
             utils.showSnackBar(messengerState, strings.copiedErrorSnack(colorCode));
           }
         }());
-        break;
 
       case _AppBarActions.about:
         // Deschide pagina aplicației în browser.
         utils.launchUrlExternal(context, urls.aboutUrl);
-        break;
     }
   }
 

@@ -54,6 +54,10 @@ linter:
     # Folosește ghilimele simple pentru texte, ca în codul Dart și Flutter.
     prefer_single_quotes: true
 
+    # Șterge `break` de la finalul unui case: în Dart 3, un case nu trece mai departe în următorul,
+    # ca în switch-ul clasic din Java și JavaScript.
+    unnecessary_breaks: true
+
     # Șterge un `const` de prisos, acolo unde contextul e deja constant (regulă recomandată și de
     # flutter_lints).
     unnecessary_const: true

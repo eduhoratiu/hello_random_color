@@ -12,7 +12,7 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 /// Generatorul de numere aleatorii, creat o singură dată și folosit pentru fiecare culoare.
-Random _random = Random();
+final _random = Random();
 
 /// Creează o culoare aleatorie, complet opacă.
 Color randomColor() {
