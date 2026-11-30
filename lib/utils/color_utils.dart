@@ -25,7 +25,7 @@ Color randomColor() {
   );
 }
 
-/// Returnează negru sau alb, oricare se vede mai bine pe culoarea dată.
+/// Întoarce negru sau alb, oricare se vede mai bine pe culoarea dată.
 Color contrastColor(Color color) {
   // Flutter estimează dacă o culoare e deschisă sau închisă; un switch acoperă ambele cazuri.
   switch (ThemeData.estimateBrightnessForColor(color)) {
@@ -36,7 +36,7 @@ Color contrastColor(Color color) {
   }
 }
 
-/// Returnează codul hexazecimal al culorii, de exemplu #1A2B3C, sau fără # dacă withHash este
+/// Întoarce codul hexazecimal al culorii, de exemplu #1A2B3C, sau fără # dacă withHash este
 /// false.
 String toHexString(Color color, {bool withHash = true}) {
   // toARGB32 dă culoarea ca un număr, AARRGGBB în hexazecimal; & 0xFFFFFF păstrează doar RRGGBB.

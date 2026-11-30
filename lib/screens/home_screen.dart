@@ -46,8 +46,8 @@ class _HomeScreenState extends State<HomeScreen> {
   void _shuffleColor({bool changeState = true}) {
     _randomColor = color_utils.randomColor();
 
-    // setState anunță Flutter că starea s-a schimbat, ca să apeleze din nou build. În initState nu
-    // e nevoie, fiindcă ecranul nici nu a fost desenat încă.
+    // setState anunță Flutter că starea s-a schimbat, ca să reconstruiască ecranul (build). În
+    // initState nu e nevoie, fiindcă ecranul nici nu a fost desenat încă.
     if (changeState) setState(() {});
   }
 
@@ -103,7 +103,7 @@ class _HomeScreenState extends State<HomeScreen> {
         color: _randomColor,
       ),
 
-      // Butonul rotund din colțul din dreapta jos; .large este varianta mai mare.
+      // Butonul plutitor din colțul din dreapta jos; .large este varianta mai mare.
       floatingActionButton: FloatingActionButton.large(
         // Textul care apare când ții mouse-ul deasupra butonului sau apeși lung pe el.
         tooltip: strings.homeFabTooltip,
@@ -124,8 +124,9 @@ enum _AppBarActions { colorPreview, copy, about }
 /// Bara de sus a ecranului principal, cu titlul, butonul de previzualizare și meniul.
 class const _AppBar({
   // `final` face din parametru și un câmp al clasei, iar `required` îl face obligatoriu.
+  // Un parametru care este o funcție, ca un callback din JavaScript.
   /// Funcția apelată cu acțiunea aleasă de utilizator.
-  required final Function(_AppBarActions action) onAction,
+  required final void Function(_AppBarActions action) onAction,
 }) extends StatelessWidget implements PreferredSizeWidget {
   /// Creează bara de sus.
   this;
@@ -179,9 +180,7 @@ class const _AppBar({
     );
   }
 
-  // Scaffold cere ca appBar să-și spună înălțimea dinainte, prin PreferredSizeWidget. AppBar o
-  // știe singur, dar _AppBar, care doar îl învelește, trebuie s-o declare. kToolbarHeight este
-  // înălțimea standard a unei bare de sus.
+  // Scaffold cere ca appBar să-și spună dinainte înălțimea; kToolbarHeight e cea standard.
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 }

@@ -9,11 +9,19 @@ library;
 /// Numele aplicației, afișat de sistem.
 const String appName = 'Hello Random Color';
 
-// Ecranul principal
+/// Titlul din bara de sus a ecranului principal.
 const String homeScreenTitle = 'Hello Random Color';
+
+/// Textul ajutător al butonului de previzualizare.
 const String colorPreviewActionTooltip = 'Color preview';
+
+/// Opțiunea din meniu care copiază codul culorii.
 const String copyAction = 'Copy color code';
+
+/// Opțiunea din meniu care deschide pagina aplicației.
 const String aboutAction = 'About this Hello World app';
+
+/// Textul ajutător al butonului plutitor.
 const String homeFabTooltip = 'Next random color';
 
 /// Mesajul afișat după copierea codului culorii; $value pune codul în text.

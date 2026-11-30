@@ -40,7 +40,7 @@ class const ColorDisplay({
       // Textul stă în mijloc.
       alignment: Alignment.center,
 
-      // 16 pixeli liberi pe margini, ca textul să nu atingă marginea ecranului.
+      // 16 pixeli logici liberi pe margini, ca textul să nu atingă marginea ecranului.
       padding: const EdgeInsets.all(16.0),
 
       // Codul culorii, de exemplu #1A2B3C.
@@ -48,6 +48,7 @@ class const ColorDisplay({
         color_utils.toHexString(color),
 
         // Stilul headlineLarge din temă, un text mare, colorat cu culoarea de contrast.
+        // `!` îi spune lui Dart că stilul sigur există (nu e null).
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: contrastColor),
       ),
     );

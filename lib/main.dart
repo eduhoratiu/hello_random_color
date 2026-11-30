@@ -18,8 +18,7 @@ void main() {
 
 /// Rădăcina aplicației: configurează MaterialApp, cu temele și primul ecran.
 class const HelloRandomColorApp({super.key}) extends StatelessWidget {
-  // Constructorul primar stă în antetul clasei, între paranteze, după numele ei. Aici, în corpul
-  // clasei, `this;` îi ține doar comentariul.
+  // Constructorul primar e în antetul clasei; `this;` îi ține doar comentariul.
   /// Creează aplicația.
   this;
 
@@ -39,13 +38,11 @@ class const HelloRandomColorApp({super.key}) extends StatelessWidget {
         // Tema este luminoasă: text închis pe fundal deschis.
         brightness: Brightness.light,
 
-        // Culorile temei: primary colorează butonul plutitor, iar onPrimary iconița de pe el. Bara de
-        // sus folosește culoarea surface, care aici rămâne albă, cea implicită.
+        // Culorile temei: primary colorează butonul plutitor, iar onPrimary iconița de pe el.
+        // Bara de sus folosește culoarea surface, care aici rămâne albă, cea implicită.
         colorScheme: const ColorScheme.light(
           primary: Colors.white,
           onPrimary: Colors.black,
-          secondary: Colors.white,
-          onSecondary: Colors.black,
         ),
       ),
 
@@ -59,8 +56,6 @@ class const HelloRandomColorApp({super.key}) extends StatelessWidget {
         colorScheme: const ColorScheme.dark(
           primary: Colors.black,
           onPrimary: Colors.white,
-          secondary: Colors.black,
-          onSecondary: Colors.white,
         ),
       ),
 

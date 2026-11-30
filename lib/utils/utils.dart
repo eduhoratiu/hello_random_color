@@ -8,7 +8,7 @@ library;
 // Pachetul Material: widget-uri de bază, culori și iconițe.
 import 'package:material_ui/material_ui.dart';
 
-// Deschide adrese web în aplicația potrivită, de obicei browserul.
+// Pachetul care deschide adrese web în aplicația potrivită, de obicei browserul.
 import 'package:url_launcher/url_launcher.dart';
 
 import '../common/strings.dart' as strings;
@@ -27,10 +27,10 @@ void showSnackBar(ScaffoldMessengerState messengerState, String text) {
 /// Deschide adresa url în afara aplicației, de obicei în browser, sau afișează un mesaj de eroare
 /// dacă nu reușește.
 Future<void> launchUrlExternal(BuildContext context, String url) async {
-  // Ca la copiere, ScaffoldMessenger se ia înainte de await, cât context este sigur valid.
+  // Ca la copiere, ScaffoldMessenger se ia înainte de await, cât timp context este sigur valid.
   final messengerState = ScaffoldMessenger.of(context);
 
-  // launchUrl returnează false dacă nicio aplicație nu poate deschide adresa.
+  // launchUrl întoarce false dacă nicio aplicație nu poate deschide adresa.
   if (!await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication)) {
     showSnackBar(messengerState, strings.openUrlErrorSnack(url));
   }
