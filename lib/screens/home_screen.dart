@@ -67,8 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
             await Clipboard.setData(ClipboardData(text: colorCode));
             utils.showSnackBar(messengerState, strings.copiedSnack(colorCode));
           } catch (error) {
-            utils.showSnackBar(
-                messengerState, strings.copiedErrorSnack(colorCode));
+            utils.showSnackBar(messengerState, strings.copiedErrorSnack(colorCode));
           }
         }());
         break;
@@ -130,8 +129,7 @@ class _AppBar extends StatelessWidget implements PreferredSizeWidget {
         ),
         PopupMenuButton<_AppBarActions>(
           onSelected: onAction,
-          itemBuilder: (BuildContext context) =>
-              <PopupMenuEntry<_AppBarActions>>[
+          itemBuilder: (BuildContext context) => <PopupMenuEntry<_AppBarActions>>[
             // The copy color code action
             const PopupMenuItem<_AppBarActions>(
               value: _AppBarActions.copy,

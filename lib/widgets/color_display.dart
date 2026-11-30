@@ -35,10 +35,7 @@ class ColorDisplay extends StatelessWidget {
       // Use a simple Text widget to display the hexadecimal color code
       child: Text(
         color_utils.toHexString(color),
-        style: Theme.of(context)
-            .textTheme
-            .headlineLarge!
-            .copyWith(color: contrastColor),
+        style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: contrastColor),
       ),
     );
   }

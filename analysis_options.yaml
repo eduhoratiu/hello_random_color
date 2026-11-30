@@ -34,5 +34,13 @@ linter:
     # avoid_print: false  # Uncomment to disable the `avoid_print` rule
     # prefer_single_quotes: true  # Uncomment to enable the `prefer_single_quotes` rule
 
+# Settings for `dart format`, which formats the code automatically.
+formatter:
+  # The maximum line length, in characters.
+  page_width: 100
+
+  # Keep trailing commas in argument and parameter lists, so each item stays on its own line.
+  trailing_commas: preserve
+
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options
