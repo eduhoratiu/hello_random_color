@@ -10,15 +10,14 @@ import '../utils/color_utils.dart' as color_utils;
 ///
 /// This screen is filled with the specified color, and only displays the default back action in the
 /// app bar.
-class ColorPreviewScreen extends StatelessWidget {
-  /// Creates a new color preview screen.
-  const ColorPreviewScreen({
-    super.key,
-    required this.color,
-  });
+class const ColorPreviewScreen({
+  super.key,
 
   /// The color to preview.
-  final Color color;
+  required final Color color,
+}) extends StatelessWidget {
+  /// Creates a new color preview screen.
+  this;
 
   @override
   Widget build(BuildContext context) {

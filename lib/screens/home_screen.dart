@@ -19,9 +19,9 @@ import 'color_preview_screen.dart';
 /// The screen is filled with the random color, and displays the hexadecimal color code in the
 /// center. The user can shuffle the color being displayed, and can also copy the color code to the
 /// clipboard, or navigate to the Color Preview screen.
-class HomeScreen extends StatefulWidget {
+class const HomeScreen({super.key}) extends StatefulWidget {
   /// Creates a new Home screen.
-  const HomeScreen({super.key});
+  this;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -107,14 +107,12 @@ class _HomeScreenState extends State<HomeScreen> {
 enum _AppBarActions { colorPreview, copy, about }
 
 /// The app bar of the Home Screen.
-class _AppBar extends StatelessWidget implements PreferredSizeWidget {
-  /// Creates the app bar of the Home Screen.
-  const _AppBar({
-    required this.onAction,
-  });
-
+class const _AppBar({
   /// The callback that is called when an app bar action is pressed.
-  final Function(_AppBarActions action) onAction;
+  required final Function(_AppBarActions action) onAction,
+}) extends StatelessWidget implements PreferredSizeWidget {
+  /// Creates the app bar of the Home Screen.
+  this;
 
   @override
   Widget build(BuildContext context) {

@@ -10,15 +10,14 @@ import '../utils/color_utils.dart' as color_utils;
 ///
 /// The widget is filled with the specified color, and displays the hexadecimal color code in the
 /// center. It also animates color changes.
-class ColorDisplay extends StatelessWidget {
-  /// Creates a new color display widget.
-  const ColorDisplay({
-    super.key,
-    required this.color,
-  });
+class const ColorDisplay({
+  super.key,
 
   /// The color to display.
-  final Color color;
+  required final Color color,
+}) extends StatelessWidget {
+  /// Creates a new color display widget.
+  this;
 
   @override
   Widget build(BuildContext context) {

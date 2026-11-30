@@ -16,9 +16,9 @@ void main() {
 ///
 /// This is a stateless widget that uses the convenience [MaterialApp] widget to help us easily
 /// build a Material Design app.
-class HelloRandomColorApp extends StatelessWidget {
+class const HelloRandomColorApp({super.key}) extends StatelessWidget {
   /// Creates a new Hello Random Color app.
-  const HelloRandomColorApp({super.key});
+  this;
 
   @override
   Widget build(BuildContext context) {
