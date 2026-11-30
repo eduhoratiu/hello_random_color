@@ -2,39 +2,52 @@
 // Use of this source code is governed by the MIT license that can be
 // found in the LICENSE file.
 
+// Pachetul Material: widget-uri de bază, culori și iconițe.
 import 'package:material_ui/material_ui.dart';
 
 import '../utils/color_utils.dart' as color_utils;
 
-/// The color display widget.
-///
-/// The widget is filled with the specified color, and displays the hexadecimal color code in the
-/// center. It also animates color changes.
+/// Umple tot spațiul cu o culoare și afișează codul ei în mijloc, cu trecere animată la o culoare
+/// nouă.
 class const ColorDisplay({
   super.key,
 
-  /// The color to display.
+  /// Culoarea afișată.
   required final Color color,
 }) extends StatelessWidget {
-  /// Creates a new color display widget.
+  /// Creează widget-ul care afișează culoarea.
   this;
 
+  // build descrie ce afișează widget-ul.
   @override
   Widget build(BuildContext context) {
+    // Negru sau alb, oricare se vede mai bine pe culoarea afișată.
     final contrastColor = color_utils.contrastColor(color);
 
-    // Use an AnimatedContainer to animate the color change
+    // AnimatedContainer trece treptat de la vechile valori la cele noi, aici de la o culoare la
+    // alta, fără cod de animație scris de noi.
     return AnimatedContainer(
+      // Cât durează trecerea la o culoare nouă.
       duration: const Duration(seconds: 1),
+
+      // Culoarea de fundal.
       color: color,
+
+      // double.infinity: cât de lat și de înalt se poate, adică tot spațiul primit.
       width: double.infinity,
       height: double.infinity,
+
+      // Textul stă în mijloc.
       alignment: Alignment.center,
+
+      // 16 pixeli liberi pe margini, ca textul să nu atingă marginea ecranului.
       padding: const EdgeInsets.all(16.0),
 
-      // Use a simple Text widget to display the hexadecimal color code
+      // Codul culorii, de exemplu #1A2B3C.
       child: Text(
         color_utils.toHexString(color),
+
+        // Stilul headlineLarge din temă, un text mare, colorat cu culoarea de contrast.
         style: Theme.of(context).textTheme.headlineLarge!.copyWith(color: contrastColor),
       ),
     );

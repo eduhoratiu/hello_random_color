@@ -2,38 +2,44 @@
 // Use of this source code is governed by the MIT license that can be
 // found in the LICENSE file.
 
+// Pachetul Material: widget-uri de bază, culori și iconițe.
 import 'package:material_ui/material_ui.dart';
 
+// Textele aplicației; `as strings` le folosește cu prefix, de exemplu strings.appName.
 import 'common/strings.dart' as strings;
+
+// Ecranul principal, aflat în folderul screens/.
 import 'screens/home_screen.dart';
 
-/// The entry point of the app.
+/// Punctul de intrare al aplicației: pornește widget-ul HelloRandomColorApp.
 void main() {
   runApp(const HelloRandomColorApp());
 }
 
-/// The root widget of the app.
-///
-/// This is a stateless widget that uses the convenience [MaterialApp] widget to help us easily
-/// build a Material Design app.
+/// Rădăcina aplicației: configurează MaterialApp, cu temele și primul ecran.
 class const HelloRandomColorApp({super.key}) extends StatelessWidget {
-  /// Creates a new Hello Random Color app.
+  // Constructorul primar stă în antetul clasei, între paranteze, după numele ei. Aici, în corpul
+  // clasei, `this;` îi ține doar comentariul.
+  /// Creează aplicația.
   this;
 
+  // build descrie ce afișează widget-ul; Flutter o apelează când are nevoie să-l deseneze.
   @override
   Widget build(BuildContext context) {
-    // Return the root widget of the app, a [MaterialApp]
+    // MaterialApp pregătește aplicația: tema, direcția textului, navigarea între ecrane.
     return MaterialApp(
-      // Hide the debug banner (this is an opionated developer choice)
+      // Ascunde eticheta roșie "DEBUG" din colțul ecranului.
       debugShowCheckedModeBanner: false,
 
-      // The title of the app
+      // Numele aplicației, afișat de sistem, de exemplu în lista aplicațiilor deschise.
       title: strings.appName,
 
-      // The light theme of the app (default)
-      // Use a color scheme based on white so it goes well with the random colors
+      // Tema luminoasă, folosită implicit. Barele albe se potrivesc cu orice culoare aleatorie.
       theme: ThemeData(
+        // Tema este luminoasă: text închis pe fundal deschis.
         brightness: Brightness.light,
+
+        // Culorile temei: primary pentru bare și butoane, onPrimary pentru textul de pe ele.
         colorScheme: const ColorScheme.light(
           primary: Colors.white,
           onPrimary: Colors.black,
@@ -42,10 +48,12 @@ class const HelloRandomColorApp({super.key}) extends StatelessWidget {
         ),
       ),
 
-      // The dark theme of the app
-      // Use a color scheme based on black so it goes well with the random colors
+      // Tema întunecată, folosită când telefonul sau browserul are modul întunecat activ.
       darkTheme: ThemeData(
+        // Tema este întunecată: text deschis pe fundal închis.
         brightness: Brightness.dark,
+
+        // Aceleași roluri ca mai sus, cu negru în loc de alb.
         colorScheme: const ColorScheme.dark(
           primary: Colors.black,
           onPrimary: Colors.white,
@@ -54,7 +62,7 @@ class const HelloRandomColorApp({super.key}) extends StatelessWidget {
         ),
       ),
 
-      // The home screen of the app
+      // Ecranul afișat când pornește aplicația.
       home: const HomeScreen(),
     );
   }

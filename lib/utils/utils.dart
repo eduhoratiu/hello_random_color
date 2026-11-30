@@ -2,24 +2,36 @@
 // Use of this source code is governed by the MIT license that can be
 // found in the LICENSE file.
 
+/// Funcții ajutătoare folosite de ecranele aplicației.
+library;
+
+// Pachetul Material: widget-uri de bază, culori și iconițe.
 import 'package:material_ui/material_ui.dart';
 
+// Deschide adrese web în aplicația potrivită, de obicei browserul.
 import 'package:url_launcher/url_launcher.dart';
 
-/// Shows a [SnackBar] with the specified [text].
+import '../common/strings.dart' as strings;
+
+/// Afișează un SnackBar, mesajul scurt din partea de jos a ecranului, cu textul dat.
 void showSnackBar(ScaffoldMessengerState messengerState, String text) {
   final snackBar = SnackBar(content: Text(text));
+
+  // Cu .. (cascada) apelăm două metode pe același obiect: întâi ascunde mesajul vechi, apoi îl
+  // afișează pe cel nou.
   messengerState
     ..removeCurrentSnackBar()
     ..showSnackBar(snackBar);
 }
 
-/// Launches the specified [URL] using the default external application.
-///
-/// Shows an error [SnackBar] if there is no support for launching the URL.
+/// Deschide adresa url în afara aplicației, de obicei în browser, sau afișează un mesaj de eroare
+/// dacă nu reușește.
 Future<void> launchUrlExternal(BuildContext context, String url) async {
+  // Ca la copiere, ScaffoldMessenger se ia înainte de await, cât context este sigur valid.
   final messengerState = ScaffoldMessenger.of(context);
+
+  // launchUrl returnează false dacă nicio aplicație nu poate deschide adresa.
   if (!await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication)) {
-    showSnackBar(messengerState, 'Failed to open $url');
+    showSnackBar(messengerState, strings.openUrlErrorSnack(url));
   }
 }

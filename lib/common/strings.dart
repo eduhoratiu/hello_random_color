@@ -2,21 +2,25 @@
 // Use of this source code is governed by the MIT license that can be
 // found in the LICENSE file.
 
-/// String constants used in the user interface of the app.
+/// Textele din interfața aplicației, adunate într-un singur loc, ca să fie ușor de găsit și de
+/// schimbat.
 library;
 
+/// Numele aplicației, afișat de sistem.
 const String appName = 'Hello Random Color';
 
-// -----------------------------------------------------------------------------
-// Home Screen
-// -----------------------------------------------------------------------------
-
+// Ecranul principal
 const String homeScreenTitle = 'Hello Random Color';
 const String colorPreviewActionTooltip = 'Color preview';
 const String copyAction = 'Copy color code';
 const String aboutAction = 'About this Hello World app';
-
 const String homeFabTooltip = 'Next random color';
 
+/// Mesajul afișat după copierea codului culorii; $value pune codul în text.
 String copiedSnack(String value) => '$value copied to clipboard';
+
+/// Mesajul afișat când copierea nu reușește.
 String copiedErrorSnack(String value) => 'Copy to clipboard failed: $value';
+
+/// Mesajul afișat când o adresă web nu se poate deschide.
+String openUrlErrorSnack(String url) => 'Failed to open $url';
