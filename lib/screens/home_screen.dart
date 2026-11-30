@@ -2,8 +2,8 @@
 // Use of this source code is governed by an MIT-style license that can be
 // found in the LICENSE file.
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../common/strings.dart' as strings;
 import '../common/urls.dart' as urls;
@@ -108,10 +108,10 @@ enum _AppBarActions { colorPreview, copy, about }
 
 /// The app bar of the Home Screen.
 class _AppBar extends StatelessWidget implements PreferredSizeWidget {
+  /// Creates the app bar of the Home Screen.
   const _AppBar({
-    Key? key,
     required this.onAction,
-  }) : super(key: key);
+  });
 
   /// The callback that is called when an app bar action is pressed.
   final Function(_AppBarActions action) onAction;

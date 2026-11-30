@@ -2,7 +2,7 @@
 // Use of this source code is governed by an MIT-style license that can be
 // found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'common/strings.dart' as strings;
 import 'screens/home_screen.dart';
@@ -18,7 +18,7 @@ void main() {
 /// build a Material Design app.
 class HelloRandomColorApp extends StatelessWidget {
   /// Creates a new Hello Random Color app.
-  const HelloRandomColorApp({Key? key}) : super(key: key);
+  const HelloRandomColorApp({super.key});
 
   @override
   Widget build(BuildContext context) {

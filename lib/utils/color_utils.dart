@@ -7,7 +7,7 @@ library;
 
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A random number generator used to generate random colors.
 Random _random = Random();
@@ -34,6 +34,6 @@ Color contrastColor(Color color) {
 
 /// Returns the hexadecimal string representation of the given [Color].
 String toHexString(Color color, {bool withHash = true}) {
-  final String hex = (color.value & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase();
+  final String hex = (color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase();
   return withHash ? '#$hex' : hex;
 }

@@ -2,7 +2,7 @@
 // Use of this source code is governed by an MIT-style license that can be
 // found in the LICENSE file.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../utils/color_utils.dart' as color_utils;
 
@@ -13,9 +13,9 @@ import '../utils/color_utils.dart' as color_utils;
 class ColorPreviewScreen extends StatelessWidget {
   /// Creates a new color preview screen.
   const ColorPreviewScreen({
-    Key? key,
+    super.key,
     required this.color,
-  }) : super(key: key);
+  });
 
   /// The color to preview.
   final Color color;
