@@ -67,8 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
       case _AppBarActions.copy:
         // O funcție async scrisă și apelată pe loc, ca să putem aștepta (await) clipboard-ul.
         (() async {
-          // ScaffoldMessenger se ia înainte de await: după await, context poate să nu mai fie
-          // valid, de exemplu dacă ecranul s-a închis între timp.
+          // ScaffoldMessenger se ia înainte de await, cât timp context e sigur valid.
           final messengerState = ScaffoldMessenger.of(context);
           final colorCode = color_utils.toHexString(_randomColor);
 
@@ -122,8 +121,7 @@ enum _AppBarActions { colorPreview, copy, about }
 
 /// Bara de sus a ecranului principal, cu titlul, butonul de previzualizare și meniul.
 class const _AppBar({
-  // Un parametru-funcție, ca un callback din JavaScript; `final` îl face și câmp.
-  /// Funcția apelată cu acțiunea aleasă de utilizator.
+  /// Funcția apelată cu acțiunea aleasă, ca un callback din JavaScript; `final` o face și câmp.
   required final void Function(_AppBarActions action) onAction,
 }) extends StatelessWidget implements PreferredSizeWidget {
   /// Creează bara de sus.

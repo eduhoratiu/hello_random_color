@@ -30,7 +30,7 @@ Future<void> launchUrlExternal(BuildContext context, String url) async {
   // Ca la copiere, ScaffoldMessenger se ia înainte de await, cât timp context este sigur valid.
   final messengerState = ScaffoldMessenger.of(context);
 
-  // launchUrl întoarce false când nu poate deschide adresa; unele erori apar ca excepții.
+  // launchUrl întoarce false când nu poate deschide adresa; excepțiile rare nu le tratăm aici.
   if (!await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication)) {
     showSnackBar(messengerState, strings.openUrlErrorSnack(url));
   }
