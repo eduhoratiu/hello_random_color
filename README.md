@@ -107,7 +107,7 @@ return MaterialApp(
 
 **Culorile temei.** Un `ColorScheme` dă culori pe roluri, nu pe widget-uri: `primary` este culoarea principală, iar `onPrimary` este culoarea textului și a iconițelor desenate peste ea. Widget-urile Material își iau culorile de aici. Butonul plutitor folosește `primaryContainer`, care ia valoarea lui `primary` când nu o setăm. Bara de sus folosește `surface`, pe care nu am schimbat-o: albă în tema luminoasă, gri foarte închis în cea întunecată. Am ales alb și negru pentru că se potrivesc cu orice culoare aleatorie.
 
-**`context`.** Metoda `build` primește un `context`, de tip `BuildContext`, care arată locul widget-ului în arborele de widget-uri. Cu el, un widget găsește lucrurile pregătite mai sus de `MaterialApp`: tema prin `Theme.of(context)`, navigarea prin `Navigator.push(context, ...)` și mesajele prin `ScaffoldMessenger.of(context)`. De aceea aceste apeluri primesc `context`.
+**`context`.** Metoda `build` primește un `context`, de tip `BuildContext`, care arată locul widget-ului în arborele de widget-uri. Cu el, un widget găsește lucrurile pregătite mai sus în arbore, de `MaterialApp`: tema prin `Theme.of(context)`, navigarea prin `Navigator.push(context, ...)` și mesajele prin `ScaffoldMessenger.of(context)`. De aceea aceste apeluri primesc `context`. Într-un `State`, același `context` este și o proprietate, așa că îl putem folosi și în alte metode, ca în `_onAppBarAction`.
 
 ## Constructorii primari
 
@@ -146,7 +146,7 @@ Cele două forme fac exact același lucru. Regula `use_declaring_parameters` din
 
 ## Starea: StatefulWidget și setState
 
-Un `StatelessWidget` nu are date proprii care se schimbă: afișează doar ce primește prin constructor. Ecranul principal, în schimb, trebuie să-și **amintească** culoarea afișată și să se **reconstruiască** când ea se schimbă. Asta se numește **stare** (state).
+Un `StatelessWidget` nu are date proprii care se schimbă: afișează ce primește prin constructor și ce găsește prin `context`, de exemplu tema. Ecranul principal, în schimb, trebuie să-și **amintească** culoarea afișată și să se **reconstruiască** când ea se schimbă. Asta se numește **stare** (state).
 
 Un widget cu stare are două clase:
 
@@ -372,11 +372,11 @@ Fă modificările de mai jos una câte una, cu aplicația pornită. După fiecar
 4. **Numără culorile.** Afișează, sub codul culorii, câte culori au fost alese:
    1. Adaugă în `_HomeScreenState` câmpul `int _count = 0;` și fă hot restart (**Ctrl+Shift+F5**).
    2. Mărește `_count` în `_shuffleColor`.
-   3. Adaugă în `ColorDisplay` parametrul `required final int count` și pune în `child` un `Column` cu două `Text`-uri: codul culorii și `'$count'`. Dă-i lui `Column` `mainAxisSize: MainAxisSize.min`, ca să rămână în mijloc.
+   3. Adaugă în `ColorDisplay` parametrul `required final int count` și pune în `child` un `Column` cu două `Text`-uri: codul culorii și `'$count'`. Dă-i lui `Column` `mainAxisSize: MainAxisSize.min`, ca să rămână în mijloc. Analizorul arată acum o eroare în `HomeScreen`, pentru că lipsește `count`; o rezolvi la pasul următor.
    4. În `build` din `_HomeScreenState`, trimite valoarea: `ColorDisplay(color: _randomColor, count: _count)`.
 
    De ce numărătoarea pornește de la 1? Ce se întâmplă fără `mainAxisSize`? Ce arată numărătoarea după un hot reload și ce arată după un hot restart?
-5. **Adaugă o opțiune în meniu.** Adaugă valoarea `share` în `_AppBarActions`. Ce spune analizorul despre `switch`? Un al doilea mesaj spune că `share` nu e încă folosit; dispare când adaugi opțiunea în meniu. Tratează noua valoare, de exemplu cu un SnackBar care afișează codul culorii, și adaugă un `PopupMenuItem` pentru ea, cu textul pus în `strings.dart`.
+5. **Adaugă o opțiune în meniu.** Adaugă valoarea `share` în `_AppBarActions`. Ce spune analizorul despre `switch`? Un al doilea mesaj spune că `share` nu e încă folosit; dispare când o tratezi în `switch`, chiar dacă opțiunea nu apare încă în meniu. Tratează noua valoare, de exemplu cu un SnackBar care afișează codul culorii, și adaugă un `PopupMenuItem` pentru ea, cu textul pus în `strings.dart`.
 6. **Fără preferredSize.** Șterge `implements PreferredSizeWidget` și getter-ul `preferredSize` din `_AppBar`. Ce eroare apare în `HomeScreen`?
 7. **context după await.** În cazul `copy`, înlocuiește `messengerState` din primul `showSnackBar` cu `ScaffoldMessenger.of(context)`. Analizorul te avertizează să nu folosești `BuildContext` după `await`; mesajul pomenește și o verificare `mounted`, pe care nu o folosim aici. De aceea am luat `messengerState` înainte de `await`.
 8. **Schimbă tema.** Pune în `ColorScheme.light` culoarea `surface: Colors.amber`. Ce se schimbă? Apoi treci browserul sau telefonul pe modul întunecat.
