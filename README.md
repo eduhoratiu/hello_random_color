@@ -1,74 +1,401 @@
 # Hello Random Color
 
 [![Made with Flutter](https://img.shields.io/badge/Made%20with-Flutter-%2302569B)](https://flutter.dev/)
-![Platform](https://img.shields.io/badge/platforms-web-lightgrey)
+![Platform](https://img.shields.io/badge/platforms-android%20%7C%20web-lightgrey)
 [![Build Flutter Web](https://github.com/eduhoratiu/hello_random_color/actions/workflows/build-flutter-web.yml/badge.svg)](https://github.com/eduhoratiu/hello_random_color/actions/workflows/build-flutter-web.yml)
 [![Github Code Size](https://img.shields.io/github/languages/code-size/eduhoratiu/hello_random_color)](https://github.com/eduhoratiu/hello_random_color)
 [![GitHub Commits](https://badgen.net/github/commits/eduhoratiu/hello_random_color/main)](https://github.com/eduhoratiu/hello_random_color/commits/main)
 [![GitHub License](https://img.shields.io/github/license/eduhoratiu/hello_random_color)](https://github.com/eduhoratiu/hello_random_color/blob/main/LICENSE)
 
-This is a simple, yet effective [Flutter](https://flutter.dev/) application designed for educational purposes, particularly suitable for beginners in Flutter development. This app demonstrates the core principles of Flutter and Dart programming in a straightforward and interactive way.
+O aplicație Flutter mică, dar completă: afișează o culoare aleatorie și codul ei, de exemplu `#1A2B3C`. Un buton alege o culoare nouă, cu o trecere animată, iar din bara de sus poți vedea culoarea pe tot ecranul, poți copia codul ei sau poți deschide pagina aplicației.
 
-The app's functionality revolves around displaying a randomly generated color on the screen. Users can shuffle to a new color, showcasing the dynamic nature of Flutter's state management. The code is well-commented and structured, making it easy for beginners to follow and understand key concepts such as widget creation, state management, navigation, and basic UI elements in Flutter.
+Este un pas mai departe față de un "Hello World": aplicația își amintește ceva (culoarea afișată) și se redesenează când acel ceva se schimbă. Pe drum întâlnim starea, navigarea între ecrane, animațiile, clipboard-ul și un pachet descărcat de pe pub.dev.
 
-This application serves as a practical example for those starting their journey in mobile app development, providing a hands-on experience with Flutter's fundamental features.
+README-ul este o a doua cale de a învăța Flutter, pe lângă ce facem la curs: înveți Flutter construind aplicația. Citește-l cu codul deschis alături, în folderul `lib/`.
 
-<img align=center src="docs/images/hello-random-color-screenshot-iphone-se.png" width="20%" hspace="10" alt="iPhone SE screenshot" /> <img align=center src="docs/images/hello-random-color-screenshot-windows-chrome.png" width="60%" alt="Windows Chrome screenshot" />
+Poți încerca aplicația direct în browser, fără să instalezi nimic: https://hellorandomcolor.eduhoratiu.com/
 
-## Hello World
+<img src="readme-assets/screenshot-iphone-se.png" alt="Aplicația pe un telefon: ecranul umplut cu o culoare, codul culorii în mijloc și butonul plutitor din dreapta jos" width="20%" hspace="10"> <img src="readme-assets/screenshot-windows-chrome.png" alt="Aplicația în Chrome, pe Windows: aceeași culoare pe toată fereastra, cu bara de sus albă" width="60%">
 
-"Hello World" programs hold a special place in the learning curve of any new programming language or platform. They represent the most basic form of a complete program, offering a simple way for beginners to get started with coding. These programs typically display a basic message, like "Hello, World!", to demonstrate the syntax and basic functionality of the language.
+## Cuprins
 
-"Hello Random Color" builds upon this foundational concept by not only displaying a simple message but also by introducing interactivity and basic state management in Flutter. While retaining the simplicity of a "Hello World" program, it adds an element of dynamic content - the random color display. This approach makes the app a good stepping stone for beginners in Flutter, as it bridges the gap between basic syntax understanding and practical application in a real-world scenario.
+- [Ce înveți din această aplicație](#ce-înveți-din-această-aplicație)
+- [Fișierele aplicației](#fișierele-aplicației)
+- [Pornirea: main și MaterialApp](#pornirea-main-și-materialapp)
+- [Constructorii primari](#constructorii-primari)
+- [Starea: StatefulWidget și setState](#starea-statefulwidget-și-setstate)
+- [Ecranul principal](#ecranul-principal)
+- [Bara de sus și meniul](#bara-de-sus-și-meniul)
+- [Navigarea la al doilea ecran](#navigarea-la-al-doilea-ecran)
+- [Copierea codului: async și await](#copierea-codului-async-și-await)
+- [Deschiderea unei adrese web](#deschiderea-unei-adrese-web)
+- [Culorile](#culorile)
+- [Animația](#animația)
+- [Testele](#testele)
+- [Cum rulezi aplicația](#cum-rulezi-aplicația)
+- [Publicarea pe web](#publicarea-pe-web)
+- [Încearcă și tu](#încearcă-și-tu)
+- [Construită cu](#construită-cu)
+- [Contribuie](#contribuie)
+- [Mai departe](#mai-departe)
+- [Licență](#licență)
 
-## Running the app
+## Ce înveți din această aplicație
 
-There's no need for downloads or installations. To use Hello Random Color, simply visit https://hellorandomcolor.eduhoratiu.com/ on any device with a web browser. It's compatible with all platforms, including Android, ChromeOS, iOS, Linux, macOS, and Windows.
+- **Starea**: un `StatefulWidget` își amintește culoarea afișată, iar `setState` îi spune lui Flutter să redeseneze ecranul.
+- **Navigarea**: `Navigator.push` deschide al doilea ecran, iar butonul Back apare singur.
+- **Animația**: `AnimatedContainer` trece treptat de la o culoare la alta, fără cod de animație scris de noi.
+- **Codul asincron**: `async` și `await`, la copierea în clipboard și la deschiderea unei adrese web.
+- **Un pachet de pe pub.dev**: `url_launcher`, adăugat în `pubspec.yaml`.
+- **Constructorii primari**, forma nouă și scurtă a constructorilor din Dart.
+- **Codul organizat** în ecrane, widget-uri, funcții ajutătoare și fișiere cu texte, plus un test automat.
 
-## Getting started
+## Fișierele aplicației
 
-### Get the source code
+```
+lib/
+  main.dart                     pornește aplicația: main și HelloRandomColorApp, cu temele
+  common/
+    strings.dart                textele afișate în aplicație
+    urls.dart                   adresele web
+  screens/
+    home_screen.dart            ecranul principal, cu bara de sus și meniul
+    color_preview_screen.dart   ecranul de previzualizare: culoarea pe tot ecranul
+  utils/
+    color_utils.dart            culoarea aleatorie, culoarea de contrast și codul culorii
+    utils.dart                  mesajele SnackBar și deschiderea adreselor web
+  widgets/
+    color_display.dart          widget-ul care afișează culoarea, cu animație
+test/
+  widget_test.dart              testele aplicației
+```
 
-To get the source code of "Hello Random Color", you have two options:
+Fiecare fișier are un singur rol. **Ecranele** (`screens/`) sunt paginile aplicației, **widget-urile** (`widgets/`) sunt bucăți de interfață folosite în ecrane, iar **`utils/`** conține funcții ajutătoare, fără interfață.
 
-#### Clone the repository
+Textele și adresele stau în `common/`, nu împrăștiate prin cod. Dacă vrei să schimbi un text, știi unde îl găsești, iar mai târziu aplicația se poate traduce mai ușor. Le importăm cu un prefix:
 
-```bash
+```dart
+import 'common/strings.dart' as strings;
+```
+
+Apoi scriem `strings.appName`, nu doar `appName`. Prefixul arată imediat de unde vine un nume, ca numele unui pachet din Java.
+
+## Pornirea: main și MaterialApp
+
+```dart
+void main() {
+  runApp(const HelloRandomColorApp());
+}
+```
+
+`main` doar pornește aplicația, cu widget-ul rădăcină `HelloRandomColorApp`. Acesta întoarce un `MaterialApp`, care pregătește tot ce au nevoie widget-urile Material: tema, direcția textului și navigarea între ecrane.
+
+```dart
+return MaterialApp(
+  debugShowCheckedModeBanner: false,
+  title: strings.appName,
+  theme: ThemeData(brightness: Brightness.light, colorScheme: const ColorScheme.light(...)),
+  darkTheme: ThemeData(brightness: Brightness.dark, colorScheme: const ColorScheme.dark(...)),
+  home: const HomeScreen(),
+);
+```
+
+- `debugShowCheckedModeBanner: false` ascunde eticheta roșie "DEBUG".
+- `title` este numele aplicației, pe care îl folosește sistemul, de exemplu în lista aplicațiilor deschise.
+- `theme` și `darkTheme` sunt cele două teme. Flutter o alege singur pe cea potrivită, după cum telefonul sau browserul folosește modul luminos sau întunecat.
+- `home` este primul ecran.
+
+**Culorile temei.** Un `ColorScheme` dă culori pe roluri, nu pe widget-uri: `primary` este culoarea principală, iar `onPrimary` este culoarea textului și a iconițelor desenate peste ea. Widget-urile Material își iau culorile de aici. Butonul plutitor folosește `primary`, iar bara de sus folosește `surface`, pe care nu am schimbat-o: albă în tema luminoasă, gri foarte închis în cea întunecată. Am ales alb și negru pentru că se potrivesc cu orice culoare aleatorie.
+
+## Constructorii primari
+
+Un widget are aproape mereu un constructor. Forma clasică, pe care o vei întâlni în mult cod Flutter, seamănă cu Java:
+
+```dart
+class ColorDisplay extends StatelessWidget {
+  const ColorDisplay({super.key, required this.color});
+
+  final Color color;
+  ...
+}
+```
+
+Din Dart 3.13 există o formă mai scurtă, **constructorul primar**, scris direct în antetul clasei, după numele ei. Aplicația folosește această formă:
+
+```dart
+class const ColorDisplay({
+  super.key,
+
+  /// Culoarea afișată.
+  required final Color color,
+}) extends StatelessWidget {
+  /// Creează widget-ul care afișează culoarea.
+  this;
+  ...
+}
+```
+
+- **`class const ColorDisplay(...)`** declară clasa și, în același timp, constructorul ei. `const` permite crearea widget-ului la compilare.
+- **`super.key`** primește parametrul opțional `key` și îl trimite clasei părinte, `StatelessWidget`. Orice widget ar trebui să-l accepte.
+- **`required final Color color`** este un **parametru declarativ**: datorită lui `final`, devine și câmpul `color` al clasei. Nu mai scriem separat `final Color color;`. `required` îl face obligatoriu: `ColorDisplay()` fără culoare este o eroare.
+- **`this;`** este locul constructorului primar în corpul clasei. Aici îl folosim doar ca să-i scriem comentariul.
+
+Cele două forme fac exact același lucru. Regula `use_declaring_parameters` din `analysis_options.yaml` ne cere parametri declarativi acolo unde se poate, în loc de `this.color` și un câmp separat.
+
+## Starea: StatefulWidget și setState
+
+Până acum, un `StatelessWidget` arăta mereu la fel, o dată construit. Ecranul principal, în schimb, trebuie să-și **amintească** culoarea afișată și să se **redeseneze** când ea se schimbă. Asta se numește **stare** (state).
+
+Un widget cu stare are două clase:
+
+```dart
+class const HomeScreen({super.key}) extends StatefulWidget {
+  this;
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  late Color _randomColor;
+  ...
+}
+```
+
+- **`HomeScreen`**, widget-ul propriu-zis, care nu se schimbă. Rolul lui este să creeze, cu `createState`, obiectul care ține starea.
+- **`_HomeScreenState`**, starea. Ea are câmpul `_randomColor` și metoda `build`. Flutter păstrează acest obiect cât timp ecranul este afișat, chiar dacă `build` se apelează de multe ori.
+
+`_` din fața unui nume îl face **privat**: se vede doar în fișierul lui, ca `private` din Java. `late` înseamnă că `_randomColor` primește valoarea mai târziu, nu la declarare.
+
+```dart
+@override
+void initState() {
+  super.initState();
+  _shuffleColor(changeState: false);
+}
+
+void _shuffleColor({bool changeState = true}) {
+  _randomColor = color_utils.randomColor();
+  if (changeState) setState(() {});
+}
+```
+
+- **`initState`** se apelează o singură dată, când se creează starea, înainte de primul `build`. Aici alegem prima culoare.
+- **`setState`** îi spune lui Flutter că starea s-a schimbat, iar Flutter apelează din nou `build`, care desenează noua culoare. Fără `setState`, câmpul s-ar schimba, dar ecranul nu.
+- În `initState` nu apelăm `setState`, fiindcă ecranul nici nu a fost desenat încă: primul `build` vine oricum imediat după.
+
+## Ecranul principal
+
+```
+Scaffold                      scheletul ecranului
+  appBar: _AppBar             bara de sus, cu titlul, un buton și meniul
+  body: ColorDisplay          culoarea, cu codul ei în mijloc
+  floatingActionButton:
+    FloatingActionButton      butonul care alege o culoare nouă
+```
+
+`Scaffold` este scheletul unui ecran Material: are locuri pregătite pentru bara de sus, conținut și butonul plutitor. Butonul plutitor folosește varianta mare, `FloatingActionButton.large`, iar la apăsare apelează `_shuffleColor`.
+
+`tooltip` este textul care apare când ții mouse-ul deasupra butonului, sau degetul apăsat pe el, pe telefon. Este și textul pe care îl citesc cititoarele de ecran, folosite de persoanele cu deficiențe de vedere.
+
+## Bara de sus și meniul
+
+Bara de sus este un widget propriu, `_AppBar`, care întoarce un `AppBar` cu titlul, butonul de previzualizare (un ochi) și meniul cu trei puncte. Acțiunile sunt valorile unui `enum`:
+
+```dart
+enum _AppBarActions { colorPreview, copy, about }
+```
+
+`_AppBar` nu face nimic singur: primește funcția `onAction` și o apelează cu acțiunea aleasă. Ce înseamnă fiecare acțiune decide ecranul principal, în `_onAppBarAction`, cu un `switch`. Bara afișează, ecranul decide. Dacă adaugi o valoare în `enum` și uiți să o tratezi în `switch`, analizorul te anunță.
+
+**De ce `preferredSize`?** `Scaffold` trebuie să știe înălțimea barei de sus înainte să o deseneze, ca să știe unde începe conținutul. De aceea, `appBar` acceptă doar un `PreferredSizeWidget`, un widget care își spune dinainte mărimea. `AppBar` își știe singur înălțimea, dar `_AppBar`, care doar îl învelește, trebuie să o declare:
+
+```dart
+class const _AppBar(...) extends StatelessWidget implements PreferredSizeWidget {
+  ...
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+}
+```
+
+`implements` funcționează ca în Java: clasa promite că are tot ce cere `PreferredSizeWidget`, aici getter-ul `preferredSize`. `kToolbarHeight` este înălțimea standard a unei bare de sus, 56 de pixeli logici.
+
+## Navigarea la al doilea ecran
+
+```dart
+Navigator.push(
+  context,
+  MaterialPageRoute(
+    builder: (context) => ColorPreviewScreen(color: _randomColor),
+  ),
+);
+```
+
+`Navigator` ține ecranele aplicației ca pe o stivă de cărți. `push` pune un ecran nou deasupra, iar butonul Back îl scoate și te întoarce la cel de dedesubt. `MaterialPageRoute` construiește ecranul nou, cu funcția `builder`, și animația de trecere spre el.
+
+Ecranul nou primește culoarea prin constructor, ca pe orice parametru. `ColorPreviewScreen` este un `Scaffold` fără conținut: fundalul și bara de sus au aceeași culoare, așa că se vede doar culoarea și butonul Back. Butonul Back nu l-am scris noi: `AppBar` îl adaugă singur când există un ecran în spate.
+
+## Copierea codului: async și await
+
+```dart
+case _AppBarActions.copy:
+  (() async {
+    final messengerState = ScaffoldMessenger.of(context);
+    final colorCode = color_utils.toHexString(_randomColor);
+    try {
+      await Clipboard.setData(ClipboardData(text: colorCode));
+      utils.showSnackBar(messengerState, strings.copiedSnack(colorCode));
+    } catch (error) {
+      utils.showSnackBar(messengerState, strings.copiedErrorSnack(colorCode));
+    }
+  }());
+```
+
+Copierea în clipboard nu se întâmplă pe loc: aplicația cere sistemului să copieze textul și primește răspunsul puțin mai târziu. `Clipboard.setData` întoarce un `Future`, o promisiune că rezultatul va veni, ca `Promise` din JavaScript. `await` așteaptă rezultatul fără să blocheze aplicația, iar `await` se poate folosi doar într-o funcție `async`.
+
+- **`(() async { ... }())`** este o funcție fără nume, scrisă și apelată pe loc. Avem nevoie de ea pentru că `_onAppBarAction` nu este `async`, iar `await` trebuie să stea într-o funcție `async`.
+- **`try` și `catch`** prind o eroare a clipboard-ului, ca în Java și JavaScript. Fie că reușește, fie că nu, utilizatorul vede un mesaj.
+- **`ScaffoldMessenger` se ia înainte de `await`.** După `await`, ecranul s-ar putea să fi fost închis între timp, iar `context` să nu mai fie valid. Analizorul te avertizează dacă folosești `context` după `await`.
+
+Mesajul este un **SnackBar**, bara scurtă care apare jos pe ecran și dispare singură. `showSnackBar` din `utils.dart` ascunde întâi mesajul vechi, apoi îl afișează pe cel nou, cu `..`, **cascada** din Dart, care apelează mai multe metode pe același obiect:
+
+```dart
+messengerState
+  ..removeCurrentSnackBar()
+  ..showSnackBar(snackBar);
+```
+
+## Deschiderea unei adrese web
+
+Opțiunea din meniu deschide pagina aplicației de pe GitHub. Flutter nu știe singur să deschidă browserul, așa că folosim un **pachet**, `url_launcher`, de pe [pub.dev](https://pub.dev/), depozitul de pachete Dart și Flutter, ca npm pentru JavaScript sau Maven pentru Java. Pachetul este scris în `pubspec.yaml`:
+
+```yaml
+dependencies:
+  url_launcher: ^6.3.3
+```
+
+`flutter pub get` îl descarcă, iar apoi îl importăm ca pe orice alt pachet. `launchUrl` din `utils.dart` deschide adresa în afara aplicației, de obicei în browser, și întoarce `false` dacă nu reușește, caz în care afișăm un mesaj de eroare.
+
+## Culorile
+
+Funcțiile pentru culori stau în `utils/color_utils.dart`.
+
+- **`randomColor`** creează o culoare din patru numere: opacitatea (alfa) 255, adică deloc transparentă, apoi roșu, verde și albastru, fiecare un număr aleatoriu între 0 și 255, dat de `Random` din `dart:math`.
+- **`contrastColor`** întoarce negru sau alb, oricare se vede mai bine pe culoarea dată. Flutter estimează, cu `ThemeData.estimateBrightnessForColor`, dacă o culoare este deschisă sau închisă. Așa, codul culorii se poate citi pe orice fundal.
+- **`toHexString`** scrie codul culorii în baza 16, ca în CSS: `#` urmat de câte două cifre pentru roșu, verde și albastru. `toARGB32` dă culoarea ca un singur număr, `& 0xFFFFFF` păstrează doar partea de culoare, fără opacitate, iar `padLeft` adaugă zerouri în față până la 6 cifre.
+
+## Animația
+
+```dart
+return AnimatedContainer(
+  duration: const Duration(seconds: 1),
+  color: color,
+  ...
+);
+```
+
+`AnimatedContainer` este un `Container` care se animă singur. Când `build` îl construiește din nou cu altă culoare, nu sare direct la ea, ci trece treptat de la culoarea veche la cea nouă, în timpul dat de `duration`. Noi doar schimbăm culoarea cu `setState`; animația o face Flutter. La fel se animă și alte proprietăți ale lui: mărimea, marginile, alinierea.
+
+`width: double.infinity` și `height: double.infinity` îi cer să fie cât de mare se poate, adică să umple tot ecranul, sub bara de sus.
+
+## Testele
+
+`test/widget_test.dart` pornește aplicația fără telefon sau browser și verifică ce afișează: titlul și un cod de culoare, înainte și după apăsarea butonului plutitor. Testele rulează cu `flutter test` și, la fiecare publicare, pe GitHub. Dacă un test nu trece, aplicația nu se publică.
+
+## Cum rulezi aplicația
+
+Ai nevoie de [Flutter](https://docs.flutter.dev/get-started/install) și de [VS Code](https://code.visualstudio.com/), cu extensia Flutter.
+
+### Codul
+
+Fă un **fork** al acestui repository (butonul **Fork** de pe GitHub), adică o copie în contul tău, și clonează fork-ul pe calculator. Dacă vrei doar să citești și să rulezi codul, îl poți clona direct:
+
+```
 git clone https://github.com/eduhoratiu/hello_random_color.git
 ```
 
-This command creates a local copy of the repository on your machine. Use this if you simply want to study or run the code.
+sau îl poți descărca, de pe GitHub, cu **Code > Download ZIP**.
 
-#### Fork the repository
+### În VS Code
 
-Click on the "Fork" button at the top right. This creates a copy of the repository under your GitHub account, which you can then clone with the `git clone` command. Forking is useful if you plan to make changes to the project and potentially contribute back with a pull request.
+1. Deschide folderul `hello_random_color` cu **File > Open Folder**. Când VS Code îți propune extensiile recomandate pentru proiect, acceptă.
+2. Alege dispozitivul în bara de jos, în dreapta: **Chrome**, **Edge** sau telefonul tău.
+3. Pornește aplicația cu **F5**. Prima pornire durează mai mult; următoarele sunt rapide.
 
-### Run the code
+### Din terminal
 
-1. If you don't have the Flutter SDK installed, please visit the official [Flutter](https://docs.flutter.dev/get-started/install) website.
-
-2. Run the app with Visual Studio Code or Android Studio. Or the command line:
+Comenzile `flutter` se rulează din folderul aplicației, unde se află `pubspec.yaml`:
 
 ```
 flutter pub get
-flutter run
+flutter run -d chrome
 ```
 
-### Understand the code
+`flutter pub get` descarcă pachetele, iar `-d` alege dispozitivul (device).
 
-Read the [code-explained.md](docs/code-explained.md) document (under construction).
+### Pe telefonul Android
 
-## Built With
+Pe telefon, în **Setări > Despre telefon**, apasă de 7 ori pe **Numărul versiunii**, apoi activează **Depanare USB** în **Opțiuni pentru dezvoltatori**. Conectează telefonul prin USB, acceptă întrebarea de pe telefon și verifică cu `flutter devices` că Flutter îl vede. Apoi alege-l în VS Code și apasă **F5**. Dacă nu apare, `flutter doctor` îți spune ce lipsește.
 
-- [Flutter](https://flutter.dev/) - Build apps for any screen.
-- [Visual Studio Code](https://code.visualstudio.com/) - Code editing. Redefined.
-- [url_launcher](https://pub.dev/packages/url_launcher) - A Flutter plugin for launching a URL.
-- [GitHub Pages](https://pages.github.com/) - Websites for you and your projects, hosted directly from your GitHub repository.
+### Hot reload și hot restart
 
-## Contribute
+- **Hot reload**, la fiecare salvare (**Ctrl+S**), sau `r` în terminal: încarcă codul nou și apelează din nou `build`, păstrând starea, adică și culoarea afișată.
+- **Hot restart**, cu **Ctrl+Shift+F5**, sau `R` în terminal: pornește aplicația din nou, de la `main`, și pierde starea.
 
-If you have an issue or found a bug, please raise a GitHub issue [here](https://github.com/eduhoratiu/hello_random_color/issues). Pull requests are also welcome.
+### Comenzi utile
 
-## License
+| Comandă | Ce face |
+| --- | --- |
+| `flutter doctor` | Verifică instalarea Flutter și ce lipsește. |
+| `flutter analyze` | Caută probleme în cod, după regulile din `analysis_options.yaml`. |
+| `dart format .` | Aranjează automat codul. |
+| `flutter test` | Rulează testele din `test/`. |
+| `flutter build web` | Construiește versiunea pentru web, în `build/web/`. |
+| `flutter build apk` | Construiește versiunea pentru Android. |
+| `flutter clean` | Șterge fișierele generate, când ceva nu mai funcționează. |
 
-Hello Random Color is licensed under the [MIT license](LICENSE).
+## Publicarea pe web
+
+La fiecare `push` pe ramura `main`, GitHub rulează automat fișierul `.github/workflows/build-flutter-web.yml`: instalează Flutter, verifică codul cu `flutter analyze`, rulează testele, construiește versiunea web și o publică pe [GitHub Pages](https://pages.github.com/), la https://hellorandomcolor.eduhoratiu.com/. Dacă un pas nu reușește, aplicația publicată rămâne cea de dinainte. Rezultatul fiecărei rulări apare în tab-ul **Actions** al repository-ului, iar insigna "Build Flutter Web" de sus arată ultima rulare.
+
+## Încearcă și tu
+
+Fă modificările de mai jos una câte una, cu aplicația pornită.
+
+1. **Schimbă animația.** Pune `duration: const Duration(milliseconds: 200)` în `ColorDisplay`, apoi `seconds: 3`. Care îți place mai mult?
+2. **Hot reload și starea.** Fă ca `randomColor` să întoarcă mereu `Colors.red` și salvează. De ce culoarea de pe ecran nu se schimbă? Apasă butonul plutitor, apoi încearcă hot restart.
+3. **Uită de setState.** Șterge `setState(() {});` din `_shuffleColor`, păstrând doar atribuirea, și apasă butonul plutitor. De ce nu se mai schimbă nimic pe ecran?
+4. **Numără culorile.** Adaugă în `_HomeScreenState` un câmp `int _count = 0;`, mărește-l în `_shuffleColor` și afișează-l sub codul culorii. Pentru asta, `ColorDisplay` are nevoie de un parametru nou, `required final int count`, și de un `Column` în `child`.
+5. **Adaugă o opțiune în meniu.** Adaugă valoarea `share` în `_AppBarActions`. Ce spune analizorul despre `switch`? Tratează noua valoare și adaugă un `PopupMenuItem` pentru ea.
+6. **Fără preferredSize.** Șterge `implements PreferredSizeWidget` și getter-ul `preferredSize` din `_AppBar`. Ce eroare apare în `HomeScreen`?
+7. **context după await.** În cazul `copy`, înlocuiește `messengerState` din primul `showSnackBar` cu `ScaffoldMessenger.of(context)`. Ce spune analizorul?
+8. **Schimbă tema.** Pune în `ColorScheme.light` culoarea `surface: Colors.amber`. Ce se schimbă? Apoi trece browserul sau telefonul pe modul întunecat.
+9. **Cere ajutorul AI.** Cere unui asistent AI să-ți explice diferența dintre `StatelessWidget` și `StatefulWidget`, pe exemplul acestei aplicații. Apoi cere-i să transforme `ColorPreviewScreen` într-un `StatefulWidget` care își schimbă culoarea la atingere. Verifică dacă propunerea folosește corect `setState`.
+10. **Rulează testele.** Rulează `flutter test`. Apoi schimbă titlul din `strings.dart` și rulează din nou. De ce nu mai trece primul test?
+
+## Construită cu
+
+- [Flutter](https://flutter.dev/), pentru aplicații pe orice ecran, dintr-un singur cod.
+- [material_ui](https://pub.dev/packages/material_ui), widget-urile Material Design.
+- [url_launcher](https://pub.dev/packages/url_launcher), pentru deschiderea adreselor web.
+- [Visual Studio Code](https://code.visualstudio.com/), editorul de cod.
+- [GitHub Actions](https://github.com/features/actions) și [GitHub Pages](https://pages.github.com/), pentru construirea și publicarea versiunii web.
+
+## Contribuie
+
+Ai găsit o greșeală sau ai o idee? Deschide un [issue pe GitHub](https://github.com/eduhoratiu/hello_random_color/issues). Pull request-urile sunt binevenite.
+
+## Mai departe
+
+Documentația oficială Flutter este în limba engleză:
+
+- [Adding interactivity](https://docs.flutter.dev/ui/interactivity), starea, `StatefulWidget` și `setState`.
+- [Navigation and routing](https://docs.flutter.dev/ui/navigation), trecerea de la un ecran la altul.
+- [Animate the properties of a container](https://docs.flutter.dev/cookbook/animation/animated-container), `AnimatedContainer` pas cu pas.
+- [Use themes to share colors and font styles](https://docs.flutter.dev/cookbook/design/themes), temele și `ColorScheme`.
+- [Asynchronous programming](https://dart.dev/libraries/async/async-await), `Future`, `async` și `await` în Dart.
+- [Constructors](https://dart.dev/language/constructors), constructorii din Dart, inclusiv constructorii primari.
+
+## Licență
+
+Codul este publicat sub licența MIT. Textul complet se află în fișierul [LICENSE](LICENSE).

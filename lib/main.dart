@@ -34,12 +34,13 @@ class const HelloRandomColorApp({super.key}) extends StatelessWidget {
       // Numele aplicației, afișat de sistem, de exemplu în lista aplicațiilor deschise.
       title: strings.appName,
 
-      // Tema luminoasă, folosită implicit. Barele albe se potrivesc cu orice culoare aleatorie.
+      // Tema luminoasă, folosită implicit. Alb și negru se potrivesc cu orice culoare aleatorie.
       theme: ThemeData(
         // Tema este luminoasă: text închis pe fundal deschis.
         brightness: Brightness.light,
 
-        // Culorile temei: primary pentru bare și butoane, onPrimary pentru textul de pe ele.
+        // Culorile temei: primary colorează butonul plutitor, iar onPrimary iconița de pe el. Bara de
+        // sus folosește culoarea surface, care aici rămâne albă, cea implicită.
         colorScheme: const ColorScheme.light(
           primary: Colors.white,
           onPrimary: Colors.black,
@@ -53,7 +54,8 @@ class const HelloRandomColorApp({super.key}) extends StatelessWidget {
         // Tema este întunecată: text deschis pe fundal închis.
         brightness: Brightness.dark,
 
-        // Aceleași roluri ca mai sus, cu negru în loc de alb.
+        // Aceleași roluri ca mai sus, cu negru în loc de alb. Bara de sus rămâne gri foarte închis,
+        // culoarea surface implicită a temei întunecate.
         colorScheme: const ColorScheme.dark(
           primary: Colors.black,
           onPrimary: Colors.white,
