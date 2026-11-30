@@ -13,9 +13,13 @@ publish_to: 'none'
 # Versiunea aplicației (1.0.0) și numărul build-ului (după +).
 version: 1.0.0+1
 
-# Versiunea de Dart necesară: ^ înseamnă 3.14.0 sau mai nouă, dar sub 4.0.0.
+# Versiunile de Dart și Flutter necesare.
 environment:
+  # Dart: ^ înseamnă 3.14.0 sau mai nouă, dar sub 4.0.0.
   sdk: ^3.14.0
+
+  # Flutter: 3.50.0 sau mai nouă. Insigna Flutter din README citește versiunea de aici.
+  flutter: ">=3.50.0"
 
 # Pachetele de care aplicația are nevoie ca să ruleze.
 dependencies:

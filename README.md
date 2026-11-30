@@ -1,6 +1,6 @@
 # Hello Random Color
 
-[![Made with Flutter](https://img.shields.io/badge/Made%20with-Flutter-%2302569B)](https://flutter.dev/)
+[![Flutter](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Feduhoratiu%2Fhello_random_color%2Fmain%2Fpubspec.yaml&query=%24.environment.flutter&label=Flutter&color=02569B)](https://flutter.dev/)
 ![Platform](https://img.shields.io/badge/platforms-android%20%7C%20web-lightgrey)
 [![Build Flutter Web](https://github.com/eduhoratiu/hello_random_color/actions/workflows/build-flutter-web.yml/badge.svg)](https://github.com/eduhoratiu/hello_random_color/actions/workflows/build-flutter-web.yml)
 [![Github Code Size](https://img.shields.io/github/languages/code-size/eduhoratiu/hello_random_color)](https://github.com/eduhoratiu/hello_random_color)

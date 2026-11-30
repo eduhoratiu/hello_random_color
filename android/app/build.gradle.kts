@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.hello_random_color"
+    namespace = "com.eduhoratiu.hello_random_color"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.hello_random_color"
+        applicationId = "com.eduhoratiu.hello_random_color"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
