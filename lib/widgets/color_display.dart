@@ -21,7 +21,7 @@ class const ColorDisplay({
 
   @override
   Widget build(BuildContext context) {
-    final Color contrastColor = color_utils.contrastColor(color);
+    final contrastColor = color_utils.contrastColor(color);
 
     // Use an AnimatedContainer to animate the color change
     return AnimatedContainer(

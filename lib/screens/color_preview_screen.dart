@@ -21,7 +21,7 @@ class const ColorPreviewScreen({
 
   @override
   Widget build(BuildContext context) {
-    final Color contrastColor = color_utils.contrastColor(color);
+    final contrastColor = color_utils.contrastColor(color);
 
     return Scaffold(
       backgroundColor: color,

@@ -61,8 +61,8 @@ class _HomeScreenState extends State<HomeScreen> {
       // Copy the color code to the clipboard
       case _AppBarActions.copy:
         (() async {
-          ScaffoldMessengerState messengerState = ScaffoldMessenger.of(context);
-          String colorCode = color_utils.toHexString(_randomColor);
+          final messengerState = ScaffoldMessenger.of(context);
+          final colorCode = color_utils.toHexString(_randomColor);
           try {
             await Clipboard.setData(ClipboardData(text: colorCode));
             utils.showSnackBar(messengerState, strings.copiedSnack(colorCode));

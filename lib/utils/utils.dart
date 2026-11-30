@@ -8,7 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 /// Shows a [SnackBar] with the specified [text].
 void showSnackBar(ScaffoldMessengerState messengerState, String text) {
-  final SnackBar snackBar = SnackBar(content: Text(text));
+  final snackBar = SnackBar(content: Text(text));
   messengerState
     ..removeCurrentSnackBar()
     ..showSnackBar(snackBar);
@@ -18,7 +18,7 @@ void showSnackBar(ScaffoldMessengerState messengerState, String text) {
 ///
 /// Shows an error [SnackBar] if there is no support for launching the URL.
 Future<void> launchUrlExternal(BuildContext context, String url) async {
-  ScaffoldMessengerState messengerState = ScaffoldMessenger.of(context);
+  final messengerState = ScaffoldMessenger.of(context);
   if (!await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication)) {
     showSnackBar(messengerState, 'Failed to open $url');
   }

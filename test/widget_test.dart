@@ -10,7 +10,7 @@ import 'package:hello_random_color/main.dart';
 /// Smoke tests for the Hello Random Color app.
 void main() {
   /// Matches a hexadecimal color code such as #1A2B3C.
-  final Finder hexCodeText = find.byWidgetPredicate(
+  final hexCodeText = find.byWidgetPredicate(
     (Widget widget) => widget is Text && RegExp(r'^#[0-9A-F]{6}$').hasMatch(widget.data ?? ''),
   );
 
