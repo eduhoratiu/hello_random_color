@@ -18,11 +18,10 @@ void main() {
 
 /// Rădăcina aplicației: configurează MaterialApp, cu temele și primul ecran.
 class const HelloRandomColorApp({super.key}) extends StatelessWidget {
-  // Constructorul primar e în antetul clasei; `this;` îi ține doar comentariul.
   /// Creează aplicația.
   this;
 
-  // build descrie ce afișează widget-ul; Flutter o apelează când are nevoie să-l deseneze.
+  // Metoda build descrie ce afișează widget-ul; Flutter o apelează când are nevoie să-l deseneze.
   @override
   Widget build(BuildContext context) {
     // MaterialApp pregătește aplicația: tema, direcția textului, navigarea între ecrane.
@@ -30,15 +29,15 @@ class const HelloRandomColorApp({super.key}) extends StatelessWidget {
       // Ascunde eticheta roșie "DEBUG" din colțul ecranului.
       debugShowCheckedModeBanner: false,
 
-      // Numele aplicației, afișat de sistem, de exemplu în lista aplicațiilor deschise.
+      // Numele aplicației folosit de sistem, de exemplu titlul tab-ului în browser.
       title: strings.appName,
 
-      // Tema luminoasă, folosită implicit. Alb și negru se potrivesc cu orice culoare aleatorie.
+      // Tema luminoasă, folosită când telefonul sau browserul are modul luminos.
       theme: ThemeData(
         // Tema este luminoasă: text închis pe fundal deschis.
         brightness: Brightness.light,
 
-        // Culorile temei: primary colorează butonul plutitor, iar onPrimary iconița de pe el.
+        // primary colorează, prin primaryContainer, butonul plutitor; onPrimary, iconița lui.
         // Bara de sus folosește culoarea surface, care aici rămâne albă, cea implicită.
         colorScheme: const ColorScheme.light(
           primary: Colors.white,

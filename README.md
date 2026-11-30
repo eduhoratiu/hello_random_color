@@ -9,7 +9,7 @@
 
 O aplicație Flutter mică, dar completă: afișează o culoare aleatorie și codul ei, de exemplu `#1A2B3C`. Un buton alege o culoare nouă, cu o trecere animată, iar din bara de sus poți vedea culoarea pe tot ecranul, poți copia codul ei sau poți deschide pagina aplicației.
 
-Este un pas mai departe față de un "Hello World": aplicația își amintește ceva (culoarea afișată) și se reconstruiește când acel ceva se schimbă. Pe drum întâlnim starea, navigarea între ecrane, animațiile, clipboard-ul și pachete descărcate de pe pub.dev.
+Este un pas mai departe față de un "Hello World": aplicația își amintește ceva (culoarea afișată) și se reconstruiește când acel ceva se schimbă. Pe parcurs întâlnim starea, navigarea între ecrane, animațiile, clipboard-ul și pachete descărcate de pe pub.dev.
 
 README-ul este o a doua cale de a învăța Flutter, pe lângă ce facem la curs: înveți Flutter construind aplicația. Citește-l cu codul deschis alături, în folderul `lib/`.
 
@@ -78,7 +78,7 @@ Textele și adresele stau în `common/`, nu împrăștiate prin cod. Dacă vrei 
 import 'common/strings.dart' as strings;
 ```
 
-Apoi scriem `strings.appName`, nu doar `appName`. Prefixul arată imediat de unde vine un nume, ca numele unui pachet din Java.
+Apoi scriem `strings.appName`, nu doar `appName`. Prefixul arată imediat de unde vine un nume, ca `import * as strings from './strings.js'` din JavaScript.
 
 ## Pornirea: main și MaterialApp
 
@@ -101,11 +101,11 @@ return MaterialApp(
 ```
 
 - `debugShowCheckedModeBanner: false` ascunde eticheta roșie "DEBUG".
-- `title` este numele aplicației, pe care îl folosește sistemul, de exemplu în lista aplicațiilor deschise.
-- `theme` și `darkTheme` sunt cele două teme. Flutter o alege singur pe cea potrivită, după cum telefonul sau browserul folosește modul luminos sau întunecat.
+- `title` este numele aplicației folosit de sistem: titlul tab-ului în browser sau numele din lista aplicațiilor deschise pe Android. Numele de sub iconița de pe telefon vine din proiectul Android, nu de aici.
+- `theme` și `darkTheme` sunt cele două teme. Flutter o alege singur pe cea potrivită, în funcție de modul ales pe telefon sau în browser: luminos sau întunecat.
 - `home` este primul ecran.
 
-**Culorile temei.** Un `ColorScheme` dă culori pe roluri, nu pe widget-uri: `primary` este culoarea principală, iar `onPrimary` este culoarea textului și a iconițelor desenate peste ea. Widget-urile Material își iau culorile de aici. Butonul plutitor folosește `primaryContainer`, care, nesetată, ia valoarea lui `primary`, iar bara de sus folosește `surface`, pe care nu am schimbat-o: albă în tema luminoasă, gri foarte închis în cea întunecată. Am ales alb și negru pentru că se potrivesc cu orice culoare aleatorie.
+**Culorile temei.** Un `ColorScheme` dă culori pe roluri, nu pe widget-uri: `primary` este culoarea principală, iar `onPrimary` este culoarea textului și a iconițelor desenate peste ea. Widget-urile Material își iau culorile de aici. Butonul plutitor folosește `primaryContainer`, care, dacă nu o setăm, ia valoarea lui `primary`, iar bara de sus folosește `surface`, pe care nu am schimbat-o: albă în tema luminoasă, gri foarte închis în cea întunecată. Am ales alb și negru pentru că se potrivesc cu orice culoare aleatorie.
 
 ## Constructorii primari
 
@@ -120,7 +120,7 @@ class ColorDisplay extends StatelessWidget {
 }
 ```
 
-Din Dart 3.13 există o formă mai scurtă, **constructorul primar**, scris direct în antetul clasei, după numele ei. Aplicația folosește această formă:
+Din Dart 3.13 există o formă mai scurtă, **constructorul primar**, scris direct în antetul clasei, după numele ei. Aplicația folosește această formă și cere Dart 3.14 sau mai nou:
 
 ```dart
 class const ColorDisplay({
@@ -137,10 +137,10 @@ class const ColorDisplay({
 
 - **`class const ColorDisplay(...)`** declară clasa și, în același timp, constructorul ei. `const` permite ca widget-ul să fie o constantă creată la compilare, când toți parametrii lui sunt constanți.
 - **`super.key`** primește parametrul opțional `key` și îl trimite clasei părinte, `StatelessWidget`. Orice widget ar trebui să-l accepte.
-- **`required final Color color`** este un **parametru declarativ** (declaring parameter), adică un parametru care declară și un câmp: datorită lui `final`, devine și câmpul `color` al clasei. Nu mai scriem separat `final Color color;`. `required` îl face obligatoriu: `ColorDisplay()` fără culoare este o eroare.
+- **`required final Color color`** este un **declaring parameter**, adică un parametru care declară și un câmp: datorită lui `final`, devine și câmpul `color` al clasei. Nu mai scriem separat `final Color color;`. `required` îl face obligatoriu: `ColorDisplay()` fără culoare este o eroare.
 - **`this;`** este locul constructorului primar în corpul clasei. Aici îl folosim doar ca să-i scriem comentariul.
 
-Cele două forme fac exact același lucru. Regula `use_declaring_parameters` din `analysis_options.yaml` ne cere parametri declarativi acolo unde se poate, în loc de `this.color` și un câmp separat.
+Cele două forme fac exact același lucru. Regula `use_declaring_parameters` din `analysis_options.yaml` ne cere declaring parameters acolo unde se poate, în loc de `this.color` și un câmp separat.
 
 ## Starea: StatefulWidget și setState
 
@@ -165,7 +165,7 @@ class _HomeScreenState extends State<HomeScreen> {
 - **`HomeScreen`**, widget-ul propriu-zis, care nu se schimbă. Rolul lui este să creeze, cu `createState`, obiectul care ține starea.
 - **`_HomeScreenState`**, starea. Ea are câmpul `_randomColor` și metoda `build`. Flutter păstrează acest obiect cât timp ecranul există în aplicație, chiar și când e acoperit de alt ecran, oricât de des s-ar apela `build`.
 
-`_` din fața unui nume îl face **privat**: se vede doar în fișierul lui, ca `private` din Java. `late` înseamnă că `_randomColor` primește valoarea mai târziu, nu la declarare.
+`_` din fața unui nume îl face **privat**: se vede doar în fișierul lui. Seamănă cu `private` din Java, dar la nivel de fișier, nu de clasă: de aceea `_HomeScreenState` poate folosi `_AppBar`, aflat în același fișier. `late` înseamnă că `_randomColor` primește valoarea mai târziu, nu la declarare. Dacă îl citim înainte să primească o valoare, aplicația dă eroare.
 
 ```dart
 @override
@@ -208,7 +208,7 @@ enum _AppBarActions { colorPreview, copy, about }
 
 `_AppBar` nu face nimic singur: primește funcția `onAction` și o apelează cu acțiunea aleasă. Ce înseamnă fiecare acțiune decide ecranul principal, în `_onAppBarAction`, cu un `switch`. Bara afișează, ecranul decide. Dacă adaugi o valoare în `enum` și uiți să o tratezi în `switch`, analizorul îți arată o eroare, iar aplicația nu pornește până nu o tratezi.
 
-**De ce `preferredSize`?** `Scaffold` trebuie să știe înălțimea barei de sus înainte să o deseneze, ca să știe unde începe conținutul. De aceea, `appBar` acceptă doar un `PreferredSizeWidget`, un widget care își spune dinainte mărimea. `AppBar` își știe singur înălțimea, dar `_AppBar`, care doar îl învelește, trebuie să o declare:
+**De ce `preferredSize`?** `Scaffold` trebuie să cunoască înălțimea barei de sus înainte s-o deseneze, ca să poată așeza conținutul sub ea. De aceea, `appBar` acceptă doar un `PreferredSizeWidget`, un widget care își spune dinainte mărimea. `AppBar` își știe singur înălțimea, dar `_AppBar`, care doar îl învelește, trebuie să o declare:
 
 ```dart
 class const _AppBar(...) extends StatelessWidget implements PreferredSizeWidget {
@@ -218,7 +218,7 @@ class const _AppBar(...) extends StatelessWidget implements PreferredSizeWidget 
 }
 ```
 
-`implements` funcționează ca în Java: clasa promite că are tot ce cere `PreferredSizeWidget`, aici getter-ul `preferredSize`. `kToolbarHeight` este înălțimea standard a unei bare de sus, 56 de pixeli logici. Un pixel logic are aceeași mărime vizibilă pe orice ecran, oricât de dens ar fi acesta, așa că bara arată la fel pe un telefon și pe un monitor.
+`implements` funcționează ca în Java: clasa promite că are tot ce cere `PreferredSizeWidget`, aici getter-ul `preferredSize`. `kToolbarHeight` este înălțimea standard a unei bare de sus, 56 de pixeli logici. Un pixel logic are aproximativ aceeași mărime vizibilă pe orice ecran, oricât de dens ar fi acesta, așa că bara arată la fel pe un telefon și pe un monitor.
 
 ## Navigarea la al doilea ecran
 
@@ -282,7 +282,7 @@ Funcțiile pentru culori stau în `utils/color_utils.dart`.
 
 - **`randomColor`** creează o culoare din patru numere: opacitatea (alfa) 255, adică deloc transparentă, apoi roșu, verde și albastru, fiecare un număr aleatoriu între 0 și 255, dat de `Random` din `dart:math`.
 - **`contrastColor`** întoarce negru sau alb, oricare se vede mai bine pe culoarea dată. Flutter estimează, cu `ThemeData.estimateBrightnessForColor`, dacă o culoare este deschisă sau închisă. Așa, codul culorii se poate citi pe orice fundal.
-- **`toHexString`** scrie codul culorii în baza 16, ca în CSS: `#` urmat de câte două cifre pentru roșu, verde și albastru. `toARGB32` dă culoarea ca un singur număr, `& 0xFFFFFF` păstrează doar partea de culoare, fără opacitate, iar `padLeft` adaugă zerouri în față până la 6 cifre.
+- **`toHexString`** scrie codul culorii în baza 16 (hexazecimal), ca în CSS: `#` urmat de câte două cifre pentru roșu, verde și albastru. `toARGB32` dă culoarea ca un singur număr, `& 0xFFFFFF` păstrează doar partea de culoare, fără opacitate, iar `padLeft` adaugă zerouri în față până la 6 cifre.
 
 ## Animația
 
@@ -335,7 +335,7 @@ flutter run -d chrome
 
 ### Pe telefonul Android
 
-Pe telefon, în **Setări > Despre telefon**, apasă de 7 ori pe **Numărul versiunii**, apoi activează **Depanare USB** în **Opțiuni pentru dezvoltatori**. Conectează telefonul prin USB, acceptă întrebarea de pe telefon și verifică cu `flutter devices` că Flutter îl vede. Apoi alege-l în VS Code și apasă **F5**. Dacă nu apare, `flutter doctor` îți spune ce lipsește.
+Pe telefon, în **Setări > Despre telefon**, apasă de 7 ori pe **Numărul versiunii** (pe unele telefoane, în **Informații software**), apoi activează **Depanare USB** în **Opțiuni pentru dezvoltatori**. Conectează telefonul prin USB, acceptă întrebarea de pe telefon și verifică cu `flutter devices` că Flutter îl vede. Apoi alege-l în VS Code și apasă **F5**. Dacă nu apare, `flutter doctor` îți spune ce lipsește.
 
 ### Hot reload și hot restart
 
@@ -360,12 +360,12 @@ La fiecare `push` pe ramura `main`, GitHub rulează automat fișierul `.github/w
 
 ## Încearcă și tu
 
-Fă modificările de mai jos una câte una, cu aplicația pornită.
+Fă modificările de mai jos una câte una, cu aplicația pornită. După fiecare exercițiu, readu codul la forma inițială (**Ctrl+Z** sau **Discard Changes** în panoul Source Control).
 
 1. **Schimbă animația.** Pune `duration: const Duration(milliseconds: 200)` în `ColorDisplay`, apoi `seconds: 3`. Care îți place mai mult?
-2. **Hot reload și starea.** Fă ca `randomColor` să întoarcă mereu `Colors.red` și salvează. De ce culoarea de pe ecran nu se schimbă? Apasă butonul plutitor, apoi încearcă hot restart.
-3. **Uită de setState.** Șterge `setState(() {});` din `_shuffleColor`, păstrând doar atribuirea, și apasă butonul plutitor. De ce nu se mai schimbă nimic pe ecran? Apoi salvează fișierul (hot reload). Ce culoare apare acum și de ce?
-4. **Numără culorile.** Adaugă în `_HomeScreenState` un câmp `int _count = 0;`, mărește-l în `_shuffleColor` și afișează-l sub codul culorii. Pentru asta, `ColorDisplay` are nevoie de un parametru nou, `required final int count`, și de un `Column` în `child`. Dă-i lui `Column` `mainAxisSize: MainAxisSize.min`, ca să rămână în mijloc. Ce se întâmplă fără ea?
+2. **Hot reload și starea.** Fă ca `randomColor` să întoarcă mereu `Colors.red` și salvează. Analizorul îți spune că `_random` nu mai e folosit; e doar un avertisment. De ce nu se schimbă culoarea de pe ecran? Apasă butonul plutitor, apoi încearcă hot restart.
+3. **Uită de setState.** Șterge rândul `if (changeState) setState(() {});` din `_shuffleColor`, păstrând doar atribuirea, și apasă butonul plutitor. De ce nu se mai schimbă nimic pe ecran? Apoi salvează fișierul (hot reload). Ce culoare apare acum și de ce?
+4. **Numără culorile.** Adaugă în `_HomeScreenState` un câmp `int _count = 0;`, mărește-l în `_shuffleColor` și afișează-l sub codul culorii. Pentru asta, `ColorDisplay` are nevoie de un parametru nou, `required final int count`, și de un `Column` în `child`. Dă-i lui `Column` `mainAxisSize: MainAxisSize.min`, ca să rămână în mijloc. Ce se întâmplă fără `mainAxisSize`? De ce numărătoarea pornește de la 1?
 5. **Adaugă o opțiune în meniu.** Adaugă valoarea `share` în `_AppBarActions`. Ce spune analizorul despre `switch`? Tratează noua valoare, de exemplu cu un SnackBar care afișează codul culorii, și adaugă un `PopupMenuItem` pentru ea.
 6. **Fără preferredSize.** Șterge `implements PreferredSizeWidget` și getter-ul `preferredSize` din `_AppBar`. Ce eroare apare în `HomeScreen`?
 7. **context după await.** În cazul `copy`, înlocuiește `messengerState` din primul `showSnackBar` cu `ScaffoldMessenger.of(context)`. Ce spune analizorul?

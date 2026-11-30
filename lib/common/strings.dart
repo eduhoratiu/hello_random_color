@@ -24,7 +24,8 @@ const String aboutAction = 'About this Hello World app';
 /// Textul ajutător al butonului plutitor.
 const String homeFabTooltip = 'Next random color';
 
-/// Mesajul afișat după copierea codului culorii; $value pune codul în text.
+/// Mesajul afișat după copierea codului culorii; $value pune codul în text, ca ${value} din
+/// JavaScript.
 String copiedSnack(String value) => '$value copied to clipboard';
 
 /// Mesajul afișat când copierea nu reușește.

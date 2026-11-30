@@ -52,7 +52,7 @@ linter:
     # iasă în evidență.
     prefer_final_locals: true
 
-    # Folosește ghilimele simple pentru texte, ca în codul Dart și Flutter.
+    # Folosește ghilimele simple pentru texte, convenția obișnuită în Dart și Flutter.
     prefer_single_quotes: true
 
     # Șterge `break` de la finalul unui case: în Dart 3, un case nu trece mai departe în următorul,

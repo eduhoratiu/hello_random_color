@@ -36,11 +36,10 @@ Color contrastColor(Color color) {
   }
 }
 
-/// Întoarce codul hexazecimal al culorii, de exemplu #1A2B3C, sau fără # dacă withHash este
-/// false.
-String toHexString(Color color, {bool withHash = true}) {
+/// Întoarce codul hexazecimal al culorii, de exemplu #1A2B3C.
+String toHexString(Color color) {
   // toARGB32 dă culoarea ca un număr, AARRGGBB în hexazecimal; & 0xFFFFFF păstrează doar RRGGBB.
   // toRadixString(16) îl scrie în baza 16, iar padLeft adaugă zerouri în față până la 6 cifre.
   final hex = (color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase();
-  return withHash ? '#$hex' : hex;
+  return '#$hex';
 }

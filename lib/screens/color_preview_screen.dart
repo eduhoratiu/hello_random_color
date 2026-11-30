@@ -17,7 +17,7 @@ class const ColorPreviewScreen({
   /// Creează ecranul de previzualizare.
   this;
 
-  // build descrie ce afișează ecranul.
+  // Metoda build descrie ce afișează ecranul.
   @override
   Widget build(BuildContext context) {
     // Negru sau alb, oricare se vede mai bine pe culoarea afișată.

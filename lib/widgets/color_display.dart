@@ -18,7 +18,7 @@ class const ColorDisplay({
   /// Creează widget-ul care afișează culoarea.
   this;
 
-  // build descrie ce afișează widget-ul.
+  // Metoda build descrie ce afișează widget-ul.
   @override
   Widget build(BuildContext context) {
     // Negru sau alb, oricare se vede mai bine pe culoarea afișată.

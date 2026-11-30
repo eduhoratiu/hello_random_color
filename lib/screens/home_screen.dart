@@ -46,8 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void _shuffleColor({bool changeState = true}) {
     _randomColor = color_utils.randomColor();
 
-    // setState anunță Flutter că starea s-a schimbat, ca să reconstruiască ecranul (build). În
-    // initState nu e nevoie, fiindcă ecranul nici nu a fost desenat încă.
+    // setState îi spune lui Flutter că starea s-a schimbat, ca să apeleze din nou build.
     if (changeState) setState(() {});
   }
 
@@ -88,7 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  // build descrie ce afișează ecranul; Flutter o apelează din nou după fiecare setState.
+  // Metoda build descrie ce afișează ecranul; Flutter o apelează din nou după fiecare setState.
   @override
   Widget build(BuildContext context) {
     // Scaffold este scheletul unui ecran Material: bară sus, conținut, buton plutitor.
@@ -123,15 +122,14 @@ enum _AppBarActions { colorPreview, copy, about }
 
 /// Bara de sus a ecranului principal, cu titlul, butonul de previzualizare și meniul.
 class const _AppBar({
-  // `final` face din parametru și un câmp al clasei, iar `required` îl face obligatoriu.
-  // Un parametru care este o funcție, ca un callback din JavaScript.
+  // Un parametru-funcție, ca un callback din JavaScript; `final` îl face și câmp.
   /// Funcția apelată cu acțiunea aleasă de utilizator.
   required final void Function(_AppBarActions action) onAction,
 }) extends StatelessWidget implements PreferredSizeWidget {
   /// Creează bara de sus.
   this;
 
-  // build descrie bara de sus.
+  // Metoda build descrie bara de sus.
   @override
   Widget build(BuildContext context) {
     // AppBar este bara de sus a ecranului.
